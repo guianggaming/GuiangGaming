@@ -1,1 +1,161 @@
+name: Build Guiang Gaming APK
 
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: build-guiang-gaming-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
+          accept-android-sdk-licenses: true
+          log-accepted-android-sdk-licenses: false
+
+      - name: Prepare www folder and index.html
+        run: |
+          set -e
+          if [ -e "www" ] && [ ! -d "www" ]; then
+            rm -f "www"
+          fi
+          mkdir -p "www"
+          if [ -f "index.html" ]; then
+            cp -f "index.html" "www/index.html"
+          elif [ -f "www/index.html" ]; then
+            cp -f "www/index.html" "index.html"
+          else
+            echo "Error: index.html not found in root or www/"
+            exit 1
+          fi
+          ls -la www
+
+      - name: Initialize Capacitor and Android project if missing
+        run: |
+          set -e
+          if [ ! -f "package.json" ]; then
+            npm init -y
+          fi
+
+          if ! node -e "require('@capacitor/core')" 2>/dev/null; then
+            npm install @capacitor/core @capacitor/cli
+          fi
+
+          if [ ! -f "capacitor.config.json" ] && [ ! -f "capacitor.config.ts" ]; then
+            npx cap init "Guiang Gaming Offical App" "com.guianggaming.official" --web-dir www
+          fi
+
+          if [ ! -d "android" ]; then
+            if ! node -e "require('@capacitor/android')" 2>/dev/null; then
+              npm install @capacitor/android
+            fi
+            npx cap add android
+          fi
+
+      - name: Bump Android versionCode and versionName
+        run: |
+          set -e
+          GRADLE_FILE="android/app/build.gradle"
+          if [ -f "$GRADLE_FILE" ]; then
+            NEW_VERSION_CODE=$((100 + ${GITHUB_RUN_NUMBER:-1}))
+            NEW_VERSION_NAME="1.0.${GITHUB_RUN_NUMBER:-1}"
+            node -e '
+              const fs = require("fs");
+              const p = process.argv[1];
+              const code = process.argv[2];
+              const name = process.argv[3];
+              let content = fs.readFileSync(p, "utf8");
+              if (/versionCode\s+\d+/.test(content)) {
+                content = content.replace(/versionCode\s+\d+/, `versionCode ${code}`);
+              }
+              if (/versionName\s+"[^"]*"/.test(content)) {
+                content = content.replace(/versionName\s+"[^"]*"/, `versionName "${name}"`);
+              }
+              fs.writeFileSync(p, content, "utf8");
+            ' "$GRADLE_FILE" "$NEW_VERSION_CODE" "$NEW_VERSION_NAME"
+            echo "Updated $GRADLE_FILE -> versionCode: $NEW_VERSION_CODE, versionName: $NEW_VERSION_NAME"
+          fi
+
+      - name: Sync web assets to Android
+        run: |
+          set -e
+          cp -f "index.html" "www/index.html"
+          npx cap copy android
+
+      - name: Update Android app icon
+        run: |
+          set -e
+          LOGO_URL="https://cdn.corenexis.com/f/TQWKyUMU.jpg"
+          if [ -f "icon.png" ]; then
+            cp -f "icon.png" /tmp/gg_logo_raw
+          else
+            curl -fsSL "$LOGO_URL" -o /tmp/gg_logo_raw
+          fi
+
+          python3 -m pip install --upgrade pip pillow
+
+          python3 - <<'EOF'
+          import os
+          from PIL import Image, ImageOps
+
+          img = Image.open("/tmp/gg_logo_raw").convert("RGBA")
+          square_img = ImageOps.fit(img, (1024, 1024), method=Image.Resampling.LANCZOS)
+
+          res_root = "android/app/src/main/res"
+          sizes = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192,
+          }
+
+          for folder, px in sizes.items():
+              target_dir = os.path.join(res_root, folder)
+              if os.path.isdir(target_dir):
+                  resized = square_img.resize((px, px), Image.Resampling.LANCZOS)
+                  for name in ["ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"]:
+                      resized.save(os.path.join(target_dir, name), format="PNG")
+
+          bg_xml = os.path.join(res_root, "values", "ic_launcher_background.xml")
+          if os.path.exists(bg_xml):
+              with open(bg_xml, "w", encoding="utf-8") as f:
+                  f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#090A0F</color>\n</resources>\n')
+          EOF
+
+      - name: Build Debug APK
+        run: |
+          set -e
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Guiang-Gaming-Official-App
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
