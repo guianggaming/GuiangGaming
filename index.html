@@ -7,6 +7,9 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://ddragon.leagueoflegends.com" crossorigin>
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
@@ -23,7 +26,7 @@
             background-color: #090a0f;
             background-position: center center;
             background-size: cover;
-            background-attachment: fixed;
+            background-attachment: scroll;
             background-repeat: no-repeat;
             color: #f1f5f9;
         }
@@ -38,8 +41,8 @@
         }
 
         .glass-card {
-            background: rgba(18, 20, 30, 0.86);
-            backdrop-filter: blur(12px);
+            background: rgba(18, 20, 30, 0.9);
+            backdrop-filter: blur(8px);
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
@@ -133,7 +136,7 @@
                     WELCOME TO <span class="text-red-600">GUIANG GAMING</span>
                 </h1>
                 <p class="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-                    Wild Rift & League of Legends shoutcaster, pro scrim organizer, and multi-game esports hub. Check out announcements, achievements, videos, scrim schedules, teams, rankings, and match stats.
+                    Wild Rift & League of Legends shoutcaster, content creator, and pro scrim organizer. Check out announcements, achievements, videos, scrim schedules, teams, rankings, and match stats.
                 </p>
                 <div class="flex flex-wrap gap-2 pt-1">
                     <a href="#scrims-section" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider transition">Pro Scrim Sched</a>
@@ -150,22 +153,27 @@
 
         <!-- LIVE NOW BANNER (BELOW HERO BUTTONS, ABOVE ABOUT & ACHIEVEMENTS) -->
         <section id="live-now-section" class="hidden scroll-mt-20">
-            <div class="glass-card border-2 border-red-500/75 rounded-2xl p-4 sm:p-5 shadow-2xl shadow-red-600/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="flex items-start sm:items-center gap-3.5 min-w-0">
-                    <span class="inline-flex items-center gap-1.5 bg-red-600 text-white px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest shrink-0">
-                        <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
-                        LIVE NOW
-                    </span>
-                    <div class="min-w-0">
-                        <p id="live-now-category" class="text-[10px] font-black uppercase tracking-wider text-red-400">PRO SCRIM</p>
-                        <h3 id="live-now-title" class="display-font text-sm sm:text-base font-black text-white uppercase truncate">Guiang Gaming Live Broadcast</h3>
-                        <p id="live-now-subtitle" class="text-xs text-slate-300 truncate"></p>
+            <div class="glass-card border-2 border-red-500/75 rounded-2xl p-4 sm:p-5 shadow-2xl shadow-red-600/20 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+                        <span class="inline-flex items-center gap-1.5 bg-red-600 text-white px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest shrink-0">
+                            <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                            LIVE NOW
+                        </span>
+                        <div class="min-w-0">
+                            <p id="live-now-category" class="text-[10px] font-black uppercase tracking-wider text-red-400">PRO SCRIM</p>
+                            <h3 id="live-now-title" class="display-font text-sm sm:text-base font-black text-white uppercase truncate">Guiang Gaming Live Broadcast</h3>
+                            <p id="live-now-subtitle" class="text-xs text-slate-300 truncate"></p>
+                        </div>
                     </div>
+                    <a id="live-now-link" href="#" target="_blank" rel="noopener noreferrer" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition flex items-center justify-center gap-2 shrink-0 shadow-lg shadow-red-600/30">
+                        <i class="fa-solid fa-play"></i>
+                        <span>Watch Live</span>
+                    </a>
                 </div>
-                <a id="live-now-link" href="#" target="_blank" rel="noopener noreferrer" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition flex items-center justify-center gap-2 shrink-0 shadow-lg shadow-red-600/30">
-                    <i class="fa-solid fa-play"></i>
-                    <span>Watch Live</span>
-                </a>
+
+                <!-- AUTO EMBED VIDEO PLAYER (YOUTUBE / TWITCH) -->
+                <div id="live-now-player-wrap" class="hidden aspect-video w-full rounded-xl overflow-hidden border border-white/10 bg-black"></div>
             </div>
         </section>
 
@@ -360,7 +368,7 @@
                         <h2 class="display-font font-black text-sm sm:text-base text-white uppercase">Player Rankings — Tournaments & Scrims</h2>
                     </div>
                     <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
-                        <input type="text" id="rank-search-input" oninput="renderAllLeaderboards()" placeholder="Search player / team..." class="bg-[#090a0f] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-red-500">
+                        <input type="text" id="rank-search-input" oninput="scheduleRender('leaderboards')" placeholder="Search player / team..." class="bg-[#090a0f] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-red-500">
                         <button onclick="filterRankings('ALL')" id="rfilter-ALL" class="rfilter-btn bg-red-600 text-white px-3 py-1.5 rounded-lg">ALL</button>
                         <button onclick="filterRankings('Tournament')" id="rfilter-Tournament" class="rfilter-btn glass-card text-slate-300 px-3 py-1.5 rounded-lg">TOURNAMENT</button>
                         <button onclick="filterRankings('Scrim')" id="rfilter-Scrim" class="rfilter-btn glass-card text-slate-300 px-3 py-1.5 rounded-lg">SCRIM</button>
@@ -647,7 +655,7 @@
                     </div>
 
                     <div>
-                        <label class="text-[10px] font-bold uppercase text-slate-400">Live Stream Link (FB / Twitch / YT)</label>
+                        <label class="text-[10px] font-bold uppercase text-slate-400">Live Stream Link (YT / Twitch auto-play, FB / Kick link)</label>
                         <input type="text" id="adm-live-now-url" placeholder="https://..." class="w-full bg-[#090a0f] border border-white/10 rounded px-3 py-2 text-xs text-white mt-1">
                     </div>
 
@@ -803,7 +811,7 @@
                     <div id="adm-vid-list" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
                 </div>
 
-                <!-- 5. Scrims / Tournament Schedule (With Photos + VS + Incoming/Finished + Final Score) -->
+                <!-- 5. Scrims / Tournament Schedule -->
                 <div class="glass-card p-5 rounded-xl space-y-3">
                     <div class="bg-[#090a0f]/90 border border-white/10 p-3 rounded-xl space-y-2">
                         <div class="flex items-center justify-between">
@@ -1420,7 +1428,7 @@
             const cleanUrl = (imgUrl || '').trim();
             const initials = getTwoLetters(label);
             if (cleanUrl) {
-                return `<img src="${cleanUrl}" onerror="handleImgError(this, '${fallbackType}')" class="${extraClass} object-cover border border-white/10 shrink-0">`;
+                return `<img src="${cleanUrl}" loading="lazy" decoding="async" onerror="handleImgError(this, '${fallbackType}')" class="${extraClass} object-cover border border-white/10 shrink-0">`;
             }
             return `<div class="${extraClass} bg-gradient-to-br from-red-600/30 to-[#161822] border border-red-500/35 flex items-center justify-center font-black text-xs text-white tracking-wider shrink-0 select-none">${initials}</div>`;
         }
@@ -1438,6 +1446,37 @@
             } catch (err) {
                 console.error(`[${label}] error:`, err);
             }
+        }
+
+        const pendingRenders = new Set();
+        let renderRafId = null;
+
+        const RENDER_TASKS = {
+            liveNow: () => renderLiveNowBanner(),
+            news: () => renderNews(),
+            achievements: () => renderAchievements(),
+            videos: () => renderVideos(),
+            scrims: () => renderScrims(),
+            teams: () => renderTeamGroupsAndSubTeams(),
+            wildrounds: () => renderWildroundsTeams(),
+            matches: () => renderMatches(),
+            leaderboards: () => renderAllLeaderboards(),
+            partners: () => renderPartners(),
+            adminSelects: () => renderAdminSelects(),
+            adminLists: () => renderAdminLists()
+        };
+
+        function scheduleRender(...keys) {
+            keys.forEach(k => {
+                if (RENDER_TASKS[k]) pendingRenders.add(k);
+            });
+            if (renderRafId !== null) return;
+            renderRafId = requestAnimationFrame(() => {
+                renderRafId = null;
+                const batch = Array.from(pendingRenders);
+                pendingRenders.clear();
+                batch.forEach(k => safeRun(RENDER_TASKS[k], `batch:${k}`));
+            });
         }
 
         function toggleWildroundsMatchTrackField() {
@@ -1788,7 +1827,7 @@
             const key = resolveChampKey(name);
             const src = getChampIcon(name);
             const safeAlt = (altText || name || 'Champion').replace(/"/g, '&quot;');
-            return `<img src="${src}" data-champ-key="${key}" onerror="handleImgError(this, 'champ')" alt="${safeAlt}" class="${extraClass} object-cover border border-white/10 shrink-0">`;
+            return `<img src="${src}" loading="lazy" decoding="async" data-champ-key="${key}" onerror="handleImgError(this, 'champ')" alt="${safeAlt}" class="${extraClass} object-cover border border-white/10 shrink-0">`;
         }
 
         let state = {
@@ -1854,12 +1893,31 @@
             return /^https?:\/\//i.test(clean);
         }
 
+        function buildLiveEmbedHtml(rawUrl) {
+            const clean = (rawUrl || '').trim();
+            if (!isSafeHttpUrl(clean)) return '';
+
+            const ytMatch = clean.match(/(?:youtube\.com\/(?:watch\?v=|live\/|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+            if (ytMatch && ytMatch[1]) {
+                return `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&mute=1" title="YouTube Live Stream" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+            }
+
+            const twMatch = clean.match(/(?:m\.twitch\.tv|www\.twitch\.tv|twitch\.tv)\/([A-Za-z0-9_]+)/i);
+            if (twMatch && twMatch[1] && !['directory', 'videos', 'p'].includes(twMatch[1].toLowerCase())) {
+                const parentHost = window.location.hostname || 'localhost';
+                return `<iframe class="w-full h-full" src="https://player.twitch.tv/?channel=${encodeURIComponent(twMatch[1])}&parent=${encodeURIComponent(parentHost)}&muted=true" title="Twitch Live Stream" frameborder="0" allowfullscreen></iframe>`;
+            }
+
+            return '';
+        }
+
         function renderLiveNowBanner() {
             const sec = document.getElementById('live-now-section');
             const catEl = document.getElementById('live-now-category');
             const titleEl = document.getElementById('live-now-title');
             const subEl = document.getElementById('live-now-subtitle');
             const linkEl = document.getElementById('live-now-link');
+            const playerWrap = document.getElementById('live-now-player-wrap');
 
             const admActive = document.getElementById('adm-live-now-active');
             const admType = document.getElementById('adm-live-now-type');
@@ -1869,7 +1927,8 @@
             const admBadge = document.getElementById('adm-live-now-badge');
 
             const d = state.liveNow || {};
-            const hasValidLink = isSafeHttpUrl(d.url);
+            const cleanUrl = (d.url || '').trim();
+            const hasValidLink = isSafeHttpUrl(cleanUrl);
             const shouldShow = Boolean(d.isLive) && hasValidLink;
 
             if (sec) {
@@ -1882,14 +1941,29 @@
                     const noteText = (d.note || '').trim();
                     subEl.textContent = noteText || 'Click Watch Live to join the live stream.';
                 }
-                if (linkEl) linkEl.href = d.url.trim();
+                if (linkEl) linkEl.href = cleanUrl;
             }
 
-            if (admActive) admActive.value = d.isLive ? 'LIVE' : 'OFF';
-            if (admType) admType.value = d.eventType || 'Pro Scrim';
-            if (admTitle) admTitle.value = d.title || '';
-            if (admUrl) admUrl.value = d.url || '';
-            if (admNote) admNote.value = d.note || '';
+            if (playerWrap) {
+                const embedHtml = shouldShow ? buildLiveEmbedHtml(cleanUrl) : '';
+                if (embedHtml) {
+                    if (playerWrap.dataset.currentUrl !== cleanUrl) {
+                        playerWrap.innerHTML = embedHtml;
+                        playerWrap.dataset.currentUrl = cleanUrl;
+                    }
+                    playerWrap.classList.remove('hidden');
+                } else {
+                    playerWrap.innerHTML = '';
+                    playerWrap.dataset.currentUrl = '';
+                    playerWrap.classList.add('hidden');
+                }
+            }
+
+            if (admActive && document.activeElement !== admActive) admActive.value = d.isLive ? 'LIVE' : 'OFF';
+            if (admType && document.activeElement !== admType) admType.value = d.eventType || 'Pro Scrim';
+            if (admTitle && document.activeElement !== admTitle) admTitle.value = d.title || '';
+            if (admUrl && document.activeElement !== admUrl) admUrl.value = d.url || '';
+            if (admNote && document.activeElement !== admNote) admNote.value = d.note || '';
             if (admBadge) {
                 if (d.isLive) {
                     admBadge.className = 'text-[10px] font-black uppercase px-2 py-0.5 rounded bg-red-600/25 text-red-300 border border-red-500/40';
@@ -1936,7 +2010,7 @@
                 url: d.url || '',
                 note: d.note || ''
             };
-            safeRun(renderLiveNowBanner, 'renderLiveNowBanner');
+            scheduleRender('liveNow');
         });
 
         function getRoleKey(roleName) {
@@ -2235,7 +2309,7 @@
                 if (inp) inp.value = state.rolePhotos[r] || '';
                 setCleanImgSrc(prev, resolved, `role-${r}`);
             });
-            safeRun(renderTeamGroupsAndSubTeams, 'renderTeamGroupsAndSubTeams');
+            scheduleRender('teams');
         });
 
         function saveRolePhotos() {
@@ -2252,7 +2326,7 @@
                 .catch(err => setAdminStatus('Error saving role photos: ' + err.message, true));
         }
 
-        function bindList(path, key, onUpdateFn) {
+        function bindList(path, key, renderKeys) {
             db.ref(`guiangHub/${path}`).on('value', snap => {
                 const arr = [];
                 if (snap && snap.exists()) {
@@ -2269,50 +2343,30 @@
                     return ta - tb;
                 });
                 state[key] = arr;
-                safeRun(onUpdateFn, `update:${path}`);
-                safeRun(renderAdminSelects, `selects:${path}`);
-                safeRun(renderAdminLists, `lists:${path}`);
+                scheduleRender(...renderKeys, 'adminSelects', 'adminLists');
             }, err => {
                 console.error(`Firebase read error on ${path}:`, err);
                 setAdminStatus(`Database read error (${path}): ${err.message}`, true);
             });
         }
 
-        bindList('news', 'news', renderNews);
-        bindList('achievements', 'achievements', renderAchievements);
-        bindList('videos', 'videos', renderVideos);
-        bindList('scrims', 'scrims', renderScrims);
-        bindList('groups', 'groups', () => {
-            renderTeamGroupsAndSubTeams();
-            renderAllLeaderboards();
-        });
-        bindList('teams', 'teams', () => {
-            renderTeamGroupsAndSubTeams();
-            renderAllLeaderboards();
-        });
-        bindList('players', 'players', () => {
-            renderTeamGroupsAndSubTeams();
-            renderWildroundsTeams();
-            renderAllLeaderboards();
-        });
-        bindList('partners', 'partners', renderPartners);
-        bindList('wildroundsTeams', 'wildroundsTeams', () => {
-            renderWildroundsTeams();
-            renderAllLeaderboards();
-            renderMatches();
-        });
-        bindList('customRankings', 'customRankings', renderAllLeaderboards);
-        bindList('wrCommunityRankings', 'wrCommunityRankings', renderAllLeaderboards);
-        bindList('wrCreatorRankings', 'wrCreatorRankings', renderAllLeaderboards);
+        bindList('news', 'news', ['news']);
+        bindList('achievements', 'achievements', ['achievements']);
+        bindList('videos', 'videos', ['videos']);
+        bindList('scrims', 'scrims', ['scrims']);
+        bindList('groups', 'groups', ['teams', 'leaderboards']);
+        bindList('teams', 'teams', ['teams', 'leaderboards']);
+        bindList('players', 'players', ['teams', 'wildrounds', 'leaderboards']);
+        bindList('partners', 'partners', ['partners']);
+        bindList('wildroundsTeams', 'wildroundsTeams', ['wildrounds', 'leaderboards', 'matches']);
+        bindList('customRankings', 'customRankings', ['leaderboards']);
+        bindList('wrCommunityRankings', 'wrCommunityRankings', ['leaderboards']);
+        bindList('wrCreatorRankings', 'wrCreatorRankings', ['leaderboards']);
 
         db.ref('guiangHub/matches').on('value', snap => {
             const raw = snap && snap.exists() ? snap.val() : {};
             state.matches = raw && typeof raw === 'object' ? raw : {};
-            safeRun(renderTeamGroupsAndSubTeams, 'matches:teams');
-            safeRun(renderWildroundsTeams, 'matches:wr');
-            safeRun(renderMatches, 'matches:list');
-            safeRun(renderAllLeaderboards, 'matches:rankings');
-            safeRun(renderAdminLists, 'matches:admin');
+            scheduleRender('teams', 'wildrounds', 'matches', 'leaderboards', 'adminLists');
         }, err => {
             console.error('Firebase read error on matches:', err);
         });
@@ -2388,7 +2442,7 @@
                 return `
                     <div class="glass-card rounded-xl overflow-hidden flex flex-col">
                         ${vidId
-                            ? `<div class="aspect-video bg-black"><iframe class="w-full h-full" src="https://www.youtube.com/embed/${vidId}" title="${v.title || 'Video'}" frameborder="0" allowfullscreen></iframe></div>`
+                            ? `<div class="aspect-video bg-black"><iframe loading="lazy" class="w-full h-full" src="https://www.youtube.com/embed/${vidId}" title="${v.title || 'Video'}" frameborder="0" allowfullscreen></iframe></div>`
                             : `<div class="aspect-video bg-[#090a0f] flex items-center justify-center p-4 text-center"><a href="${v.url}" target="_blank" class="text-xs font-bold text-red-400 underline">Watch Video Link</a></div>`
                         }
                         <div class="p-3.5 flex items-center justify-between gap-2">
@@ -2400,7 +2454,7 @@
             }).join('');
         }
 
-        /* SCRIMS & TOURNAMENT SCHEDULE (INCOMING / FINISHED + PHOTOS + VS + FINAL SCORE) */
+        /* SCRIMS & TOURNAMENT SCHEDULE */
         function filterScrims(mode) {
             scrimFilterType = mode;
             document.querySelectorAll('.sfilter-btn').forEach(btn => {
@@ -3316,7 +3370,7 @@
                                         <span class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-400/30">${region}</span>
                                     </div>
                                     <div class="flex items-center space-x-1.5 mt-0.5">
-                                        <img src="${roleImg}" onerror="handleImgError(this, 'role-${rKey}')" class="w-4 h-4 rounded object-cover border border-white/10 shrink-0">
+                                        <img src="${roleImg}" loading="lazy" decoding="async" onerror="handleImgError(this, 'role-${rKey}')" class="w-4 h-4 rounded object-cover border border-white/10 shrink-0">
                                         <span class="text-[10px] font-bold text-slate-300">${p.role || 'Player'}</span>
                                         <span class="text-[10px] text-slate-500">• ${displayName}</span>
                                     </div>
@@ -3462,157 +3516,144 @@
             renderMatches();
         }
 
-        function isWildroundsMatch(m) {
-            if (!m || typeof m !== 'object') return false;
-            if ((m.type || '').trim().toLowerCase() === 'wildrounds') return true;
-            if ((m.wrTrack || '').trim()) return true;
-            return state.wildroundsTeams.some(w => teamNamesMatch(w.name, m.team) || teamNamesMatch(w.name, m.opponent));
-        }
-
-        function buildMatchCardHtml(id, m) {
-            const winBadge = m.result === 'Win'
-                ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
-                : 'bg-red-500/15 text-red-400 border-red-500/30';
-            const teamALogo = m.teamLogo || findTeamLogoByName(m.team) || '';
-            const teamBLogo = m.oppLogo || findTeamLogoByName(m.opponent) || '';
-            const winnerName = m.result === 'Win' ? (m.team || 'Team A') : (m.opponent || 'Team B');
-            const goldA = (m.teamGold || '').trim();
-            const goldB = (m.oppGold || '').trim();
+        function buildMatchCardHtml(m) {
+            const isWin = m.result === 'Win';
+            const badgeClass = m.type === 'Wildrounds'
+                ? 'bg-amber-500/20 text-amber-300 border-amber-400/35'
+                : 'bg-red-600/20 text-red-400 border-red-500/30';
+            const teamAName = m.team || 'Team A';
+            const teamBName = m.opponent || 'Team B';
+            const logoA = m.teamLogo || findTeamLogoByName(teamAName);
+            const logoB = m.oppLogo || findTeamLogoByName(teamBName);
+            const goldA = (m.teamGold || '').trim() || '-';
+            const goldB = (m.oppGold || '').trim() || '-';
             const kdaA = computeSideTeamKda(m, 'blue');
             const kdaB = computeSideTeamKda(m, 'red');
             const bansA = parseBanChampsList(m.teamBans);
             const bansB = parseBanChampsList(m.oppBans);
-            const trackLabel = m.wrTrack ? ` (${m.wrTrack === 'Community' ? 'Wildrounds PH Community Track' : 'Wildrounds Creator Track'})` : '';
 
             return `
-                <div onclick="openMatchModal('${id}')" class="glass-card hover:border-red-500/40 p-4 rounded-xl cursor-pointer transition space-y-2.5">
-                    <div class="flex items-center justify-between text-[10px] font-bold uppercase text-slate-400">
-                        <span>${m.date || 'No Date'} • ${m.type || 'Match'}${trackLabel}</span>
-                        <span class="px-2.5 py-0.5 rounded border font-black ${winBadge}">${winnerName} WIN</span>
-                    </div>
+                <div onclick="openMatchModal('${m.id}')" class="bg-[#090a0f]/85 hover:border-red-500/50 border border-white/10 p-4 rounded-xl cursor-pointer transition space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2 min-w-0">
-                            ${renderAvatarHtml(teamALogo, m.team || 'TA', 'w-8 h-8 rounded-lg', 'logo')}
-                            <div class="min-w-0">
-                                <span class="text-xs sm:text-sm font-black text-white uppercase truncate block">${m.team || 'Team A'}</span>
-                                <span class="text-[10px] font-bold text-blue-300 block">KDA: ${kdaA}</span>
-                            </div>
+                            <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded border ${badgeClass} shrink-0">${m.type || 'Tournament'}</span>
+                            ${m.type === 'Wildrounds' ? `<span class="text-[10px] font-bold text-amber-300 truncate">${(m.wrTrack || '').toLowerCase().includes('community') ? 'Community Track' : 'Creator Track'}</span>` : ''}
                         </div>
-                        <span class="text-[11px] font-black text-slate-400 shrink-0">vs</span>
-                        <div class="flex items-center justify-end gap-2 min-w-0">
-                            <div class="min-w-0 text-right">
-                                <span class="text-xs sm:text-sm font-black text-white uppercase truncate block">${m.opponent || 'Team B'}</span>
-                                <span class="text-[10px] font-bold text-red-300 block">KDA: ${kdaB}</span>
-                            </div>
-                            ${renderAvatarHtml(teamBLogo, m.opponent || 'TB', 'w-8 h-8 rounded-lg', 'logo')}
-                        </div>
+                        <span class="text-[10px] text-slate-400 shrink-0">${m.date || ''}</span>
                     </div>
+
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                            ${renderAvatarHtml(logoA, teamAName, 'w-8 h-8 rounded-lg', 'logo')}
+                            <span class="text-xs sm:text-sm font-black text-white uppercase truncate">${teamAName}</span>
+                        </div>
+                        <span class="text-xs font-black px-2 py-0.5 rounded shrink-0 ${isWin ? 'bg-emerald-500/20 text-emerald-300' : 'bg-red-500/20 text-red-300'}">${isWin ? 'WIN' : 'LOSE'}</span>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 text-[11px]">
+                        <div class="flex items-center gap-2 min-w-0">
+                            ${renderAvatarHtml(logoB, teamBName, 'w-7 h-7 rounded-lg', 'logo')}
+                            <span class="text-slate-300 font-bold truncate">vs ${teamBName}</span>
+                        </div>
+                        <span class="text-white font-black shrink-0">${m.score || ''}</span>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 text-[10px] bg-white/5 px-2.5 py-1.5 rounded-lg">
+                        <span class="text-blue-300 font-bold truncate">${teamAName}: <span class="text-amber-300">${goldA}</span> • KDA <span class="text-white">${kdaA}</span></span>
+                        <span class="text-red-300 font-bold truncate text-right">${teamBName}: <span class="text-amber-300">${goldB}</span> • KDA <span class="text-white">${kdaB}</span></span>
+                    </div>
+
                     ${(bansA.length || bansB.length) ? `
-                        <div class="grid grid-cols-2 gap-2 pt-1.5 border-t border-white/5 text-[10px]">
-                            <div class="flex items-center gap-1.5 min-w-0">
-                                <span class="text-rose-300 font-black uppercase shrink-0">Bans:</span>
-                                <div class="flex items-center gap-1 overflow-x-auto">
-                                    ${bansA.map(b => renderChampImgHtml(b, 'w-5 h-5 rounded', b)).join('')}
-                                </div>
-                            </div>
-                            <div class="flex items-center justify-end gap-1.5 min-w-0">
-                                <div class="flex items-center gap-1 overflow-x-auto">
-                                    ${bansB.map(b => renderChampImgHtml(b, 'w-5 h-5 rounded', b)).join('')}
-                                </div>
-                                <span class="text-rose-300 font-black uppercase shrink-0">Bans</span>
-                            </div>
+                        <div class="flex items-center justify-between gap-2 text-[10px] text-rose-200/90 px-1">
+                            <span class="truncate"><strong class="text-rose-400">Bans:</strong> ${bansA.join(', ') || 'None'}</span>
+                            <span class="truncate text-right"><strong class="text-rose-400">Bans:</strong> ${bansB.join(', ') || 'None'}</span>
                         </div>
                     ` : ''}
-                    <div class="flex items-center justify-between text-[11px] border-t border-white/5 pt-2">
-                        <span class="text-amber-300 font-bold">Gold: ${goldA || '-'} vs ${goldB || '-'}</span>
-                        <span class="text-white font-black">Score: ${m.score || '-'}</span>
-                    </div>
                 </div>
             `;
         }
 
         function renderMatches() {
             const box = document.getElementById('match-history-list');
-            const wrBox = document.getElementById('wildrounds-match-history-list');
+            const wrBox = document.getElementById('wildrounds-match-box');
+            const wrList = document.getElementById('wildrounds-match-history-list');
             const wrCount = document.getElementById('wr-match-history-count');
-            if (!box || !wrBox) return;
+            if (!box) return;
 
-            const entries = Object.entries(state.matches).filter(([, m]) => m && typeof m === 'object' && m.result);
-            entries.sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
+            const allMatches = Object.entries(state.matches)
+                .filter(([, val]) => val && typeof val === 'object')
+                .map(([id, val]) => ({ id, ...val }));
 
-            const wrEntries = entries.filter(([, m]) => isWildroundsMatch(m));
-            const regularEntries = entries.filter(([, m]) => !isWildroundsMatch(m));
-
-            if (wrCount) {
-                wrCount.textContent = `${wrEntries.length} ${wrEntries.length === 1 ? 'Match' : 'Matches'}`;
+            const wrMatches = allMatches.filter(m => m.type === 'Wildrounds');
+            if (wrBox && wrList) {
+                if (matchFilterType === 'ALL' || matchFilterType === 'Wildrounds') {
+                    wrBox.classList.remove('hidden');
+                    if (wrCount) wrCount.textContent = `${wrMatches.length} ${wrMatches.length === 1 ? 'Match' : 'Matches'}`;
+                    wrList.innerHTML = wrMatches.length
+                        ? wrMatches.map(buildMatchCardHtml).join('')
+                        : `<p class="text-xs text-slate-400 italic col-span-full">No Wildrounds matches recorded yet.</p>`;
+                } else {
+                    wrBox.classList.add('hidden');
+                }
             }
 
-            if (!wrEntries.length) {
-                wrBox.innerHTML = `<p class="text-xs text-slate-400 italic col-span-full">No Wildrounds matches recorded yet.</p>`;
-            } else {
-                wrBox.innerHTML = wrEntries.map(([id, m]) => buildMatchCardHtml(id, m)).join('');
-            }
+            const mainFiltered = allMatches.filter(m => {
+                if (matchFilterType === 'ALL') return m.type !== 'Wildrounds';
+                return m.type === matchFilterType;
+            });
 
-            const filtered = matchFilterType === 'Wildrounds'
-                ? wrEntries
-                : regularEntries.filter(([, m]) => {
-                    if (matchFilterType === 'ALL') return true;
-                    return (m.type || '').toLowerCase() === matchFilterType.toLowerCase();
-                });
-
-            if (!filtered.length) {
-                box.innerHTML = `<p class="text-xs text-slate-400 italic col-span-full">No match history found for this filter.</p>`;
+            if (!mainFiltered.length) {
+                box.innerHTML = `<p class="text-xs text-slate-400 italic col-span-full">No match history for this filter.</p>`;
                 return;
             }
-
-            box.innerHTML = filtered.map(([id, m]) => buildMatchCardHtml(id, m)).join('');
+            box.innerHTML = mainFiltered.map(buildMatchCardHtml).join('');
         }
 
-        function openMatchModal(id) {
-            const m = state.matches[id];
+        function openMatchModal(matchId) {
+            const m = state.matches[matchId];
             if (!m) return;
-            const teamALogo = m.teamLogo || findTeamLogoByName(m.team) || '';
-            const teamBLogo = m.oppLogo || findTeamLogoByName(m.opponent) || '';
-            const winnerName = m.result === 'Win' ? (m.team || 'Team A') : (m.opponent || 'Team B');
-            const winBadge = m.result === 'Win'
-                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                : 'bg-red-500/20 text-red-300 border border-red-500/40';
+            const teamAName = m.team || 'Team A';
+            const teamBName = m.opponent || 'Team B';
+            const logoA = m.teamLogo || findTeamLogoByName(teamAName);
+            const logoB = m.oppLogo || findTeamLogoByName(teamBName);
 
-            document.getElementById('mmodal-badge').textContent = m.type || 'Match';
+            document.getElementById('mmodal-badge').textContent = m.type || 'Tournament';
             document.getElementById('mmodal-date').textContent = m.date || '';
-            document.getElementById('mmodal-team-logo-box').innerHTML = renderAvatarHtml(teamALogo, m.team || 'TA', 'w-8 h-8 rounded-lg', 'logo');
-            document.getElementById('mmodal-opp-logo-box').innerHTML = renderAvatarHtml(teamBLogo, m.opponent || 'TB', 'w-8 h-8 rounded-lg', 'logo');
-            document.getElementById('mmodal-title').textContent = `${m.team || 'Team A'} vs ${m.opponent || 'Team B'}`;
-            const resEl = document.getElementById('mmodal-result');
-            resEl.textContent = `${winnerName} WIN`;
-            resEl.className = `text-xs font-black uppercase px-3 py-1 rounded ${winBadge}`;
-            document.getElementById('mmodal-score').textContent = m.score || '0 - 0';
+            document.getElementById('mmodal-title').textContent = `${teamAName} vs ${teamBName}`;
+            document.getElementById('mmodal-team-logo-box').innerHTML = renderAvatarHtml(logoA, teamAName, 'w-8 h-8 rounded-lg', 'logo');
+            document.getElementById('mmodal-opp-logo-box').innerHTML = renderAvatarHtml(logoB, teamBName, 'w-8 h-8 rounded-lg', 'logo');
 
-            document.getElementById('mmodal-blue-logo-box').innerHTML = renderAvatarHtml(teamALogo, m.team || 'TA', 'w-5 h-5 rounded', 'logo');
-            document.getElementById('mmodal-blue-title').textContent = m.team || 'Team A';
+            document.getElementById('mmodal-blue-logo-box').innerHTML = renderAvatarHtml(logoA, teamAName, 'w-5 h-5 rounded', 'logo');
+            document.getElementById('mmodal-red-logo-box').innerHTML = renderAvatarHtml(logoB, teamBName, 'w-5 h-5 rounded', 'logo');
+            document.getElementById('mmodal-blue-title').textContent = `${teamAName} (${m.result === 'Win' ? 'WIN' : 'LOSE'})`;
+            document.getElementById('mmodal-red-title').textContent = `${teamBName} (${m.result === 'Lose' ? 'WIN' : 'LOSE'})`;
+
+            document.getElementById('mmodal-blue-gold').textContent = `Gold: ${(m.teamGold || '').trim() || '-'}`;
+            document.getElementById('mmodal-red-gold').textContent = `Gold: ${(m.oppGold || '').trim() || '-'}`;
             document.getElementById('mmodal-blue-kda').textContent = `KDA: ${computeSideTeamKda(m, 'blue')}`;
-            document.getElementById('mmodal-blue-gold').textContent = (m.teamGold || '').trim() ? `Gold: ${m.teamGold.trim()}` : 'Gold: -';
-            document.getElementById('mmodal-blue-bans').innerHTML = renderBanChampsHtml(m.teamBans);
-
-            document.getElementById('mmodal-red-logo-box').innerHTML = renderAvatarHtml(teamBLogo, m.opponent || 'TB', 'w-5 h-5 rounded', 'logo');
-            document.getElementById('mmodal-red-title').textContent = m.opponent || 'Team B';
             document.getElementById('mmodal-red-kda').textContent = `KDA: ${computeSideTeamKda(m, 'red')}`;
-            document.getElementById('mmodal-red-gold').textContent = (m.oppGold || '').trim() ? `Gold: ${m.oppGold.trim()}` : 'Gold: -';
+
+            document.getElementById('mmodal-blue-bans').innerHTML = renderBanChampsHtml(m.teamBans);
             document.getElementById('mmodal-red-bans').innerHTML = renderBanChampsHtml(m.oppBans);
+
+            const resEl = document.getElementById('mmodal-result');
+            resEl.textContent = m.result === 'Win' ? `${teamAName} WIN` : `${teamBName} WIN`;
+            resEl.className = `text-xs font-black uppercase px-3 py-1 rounded ${m.result === 'Win' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-red-500/20 text-red-300'}`;
+            document.getElementById('mmodal-score').textContent = m.score || '0 - 0';
 
             const renderSide = (raw) => {
                 const rows = parseMatchLines(raw);
                 if (!rows.length) return `<p class="text-xs text-slate-500 italic">No player lines recorded.</p>`;
                 return rows.map(r => `
-                    <div class="flex items-center justify-between gap-2 bg-[#12141e] px-2.5 py-1.5 rounded-lg border border-white/5">
-                        <div class="flex items-center space-x-2 min-w-0">
+                    <div class="flex items-center justify-between gap-2 bg-[#12141e] px-2.5 py-2 rounded-lg border border-white/5">
+                        <div class="flex items-center space-x-2.5 min-w-0">
                             ${renderChampImgHtml(r.champ, 'w-8 h-8 rounded-lg', r.champ)}
                             <div class="min-w-0">
-                                <div class="flex items-center space-x-1.5">
-                                    <button type="button" onclick="openPlayerByName('${encodeURIComponent(r.ign)}')" class="text-xs font-extrabold text-white hover:text-red-400 underline decoration-white/25 truncate text-left">${r.ign}</button>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-xs font-extrabold text-white truncate">${r.ign}</span>
                                     ${r.isMvp ? `<span class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30">MVP</span>` : ''}
                                 </div>
-                                <p class="text-[10px] text-slate-400 truncate">${r.champ}</p>
+                                <span class="text-[10px] text-slate-400 truncate block">${r.champ}</span>
                             </div>
                         </div>
                         <span class="text-xs font-mono font-bold text-slate-200 shrink-0">${r.kda}</span>
@@ -3633,13 +3674,19 @@
                 box.innerHTML = `<p class="text-xs text-slate-400 italic">Open for sponsorships & partnerships.</p>`;
                 return;
             }
-            box.innerHTML = state.partners.map(pt => {
-                const avatar = renderAvatarHtml(pt.logo, pt.name, 'w-8 h-8 rounded-lg', 'logo');
-                const inner = `<div class="glass-card hover:border-red-500/40 px-4 py-2.5 rounded-xl flex items-center space-x-2.5 transition">${avatar}<span class="text-xs font-extrabold text-white">${pt.name || ''}</span></div>`;
-                return pt.link ? `<a href="${pt.link}" target="_blank">${inner}</a>` : inner;
+            box.innerHTML = state.partners.map(p => {
+                const cardInner = `
+                    ${renderAvatarHtml(p.logo, p.name, 'w-8 h-8 rounded-lg', 'logo')}
+                    <span class="text-xs font-extrabold text-white">${p.name || ''}</span>
+                `;
+                if (p.link) {
+                    return `<a href="${p.link}" target="_blank" class="glass-card hover:border-red-500/40 px-4 py-2.5 rounded-xl flex items-center space-x-2.5 transition">${cardInner}</a>`;
+                }
+                return `<div class="glass-card px-4 py-2.5 rounded-xl flex items-center space-x-2.5">${cardInner}</div>`;
             }).join('');
         }
 
+        /* ADMIN SAVE, EDIT & DELETE */
         function saveSiteSettings() {
             const cover = document.getElementById('adm-cover-url').value.trim() || DEFAULT_COVER;
             const bg = document.getElementById('adm-bg-url').value.trim();
@@ -3648,32 +3695,35 @@
             const adminEmails = document.getElementById('adm-staff-emails').value.trim() || DEFAULT_ADMIN_EMAILS.join(', ');
             const about = document.getElementById('adm-about-text').value.trim();
             db.ref('guiangHub/settings').set({ cover, bg, logo, ownerEmail, adminEmails, about })
-                .then(() => setAdminStatus('Site settings saved.'))
+                .then(() => {
+                    applyWebsiteBackground(bg);
+                    setAdminStatus('Settings saved.');
+                })
                 .catch(err => setAdminStatus('Error saving settings: ' + err.message, true));
         }
 
-        function resetForm(type) {
-            if (type === 'news') {
+        function resetForm(kind) {
+            if (kind === 'news') {
                 document.getElementById('edit-news-id').value = '';
                 document.getElementById('adm-news-title').value = '';
                 document.getElementById('adm-news-link').value = '';
                 document.getElementById('adm-news-desc').value = '';
                 document.getElementById('save-news-btn').textContent = 'Add / Publish News';
                 document.getElementById('cancel-news-btn').classList.add('hidden');
-            } else if (type === 'ach') {
+            } else if (kind === 'ach') {
                 document.getElementById('edit-ach-id').value = '';
                 document.getElementById('adm-ach-title').value = '';
                 document.getElementById('adm-ach-date').value = '';
                 document.getElementById('adm-ach-desc').value = '';
                 document.getElementById('save-ach-btn').textContent = 'Save Achievement';
                 document.getElementById('cancel-ach-btn').classList.add('hidden');
-            } else if (type === 'vid') {
+            } else if (kind === 'vid') {
                 document.getElementById('edit-vid-id').value = '';
                 document.getElementById('adm-vid-title').value = '';
                 document.getElementById('adm-vid-url').value = '';
                 document.getElementById('save-vid-btn').textContent = 'Add / Save Video';
                 document.getElementById('cancel-vid-btn').classList.add('hidden');
-            } else if (type === 'scrim') {
+            } else if (kind === 'scrim') {
                 document.getElementById('edit-scrim-id').value = '';
                 document.getElementById('adm-scrim-game').value = '';
                 document.getElementById('adm-scrim-time').value = '';
@@ -3692,7 +3742,7 @@
                 toggleScrimFinalScoreInputs();
                 document.getElementById('save-scrim-btn').textContent = 'Add / Save Schedule Slot';
                 document.getElementById('cancel-scrim-btn').classList.add('hidden');
-            } else if (type === 'group') {
+            } else if (kind === 'group') {
                 document.getElementById('edit-group-id').value = '';
                 document.getElementById('adm-group-name').value = '';
                 document.getElementById('adm-group-achievements').value = '';
@@ -3700,7 +3750,7 @@
                 setCleanImgSrc(document.getElementById('preview-group-logo'), '', 'logo');
                 document.getElementById('save-group-btn').textContent = 'Add / Save Team Group';
                 document.getElementById('cancel-group-btn').classList.add('hidden');
-            } else if (type === 'subteam') {
+            } else if (kind === 'subteam') {
                 document.getElementById('edit-subteam-id').value = '';
                 document.getElementById('adm-subteam-name').value = '';
                 document.getElementById('adm-subteam-game').value = '';
@@ -3709,18 +3759,18 @@
                 setCleanImgSrc(document.getElementById('preview-subteam-logo'), '', 'logo');
                 document.getElementById('save-subteam-btn').textContent = 'Add / Save Team';
                 document.getElementById('cancel-subteam-btn').classList.add('hidden');
-            } else if (type === 'player') {
+            } else if (kind === 'player') {
                 document.getElementById('edit-player-id').value = '';
                 document.getElementById('adm-player-ign').value = '';
                 document.getElementById('adm-player-region').value = 'PH';
                 document.getElementById('adm-player-gold').value = '';
                 document.getElementById('adm-player-mvp').value = '';
                 document.getElementById('adm-player-pfp').value = '';
-                document.getElementById('adm-player-achievements').value = '';
                 setCleanImgSrc(document.getElementById('preview-player-pfp'), '', 'player');
+                document.getElementById('adm-player-achievements').value = '';
                 document.getElementById('save-player-btn').textContent = 'Add / Save Player';
                 document.getElementById('cancel-player-btn').classList.add('hidden');
-            } else if (type === 'match') {
+            } else if (kind === 'match') {
                 document.getElementById('edit-match-id').value = '';
                 document.getElementById('adm-m-team').value = '';
                 document.getElementById('adm-m-opp').value = '';
@@ -3743,7 +3793,7 @@
                 document.getElementById('adm-m-red').value = '';
                 document.getElementById('save-match-btn').textContent = 'Save Match';
                 document.getElementById('cancel-match-btn').classList.add('hidden');
-            } else if (type === 'part') {
+            } else if (kind === 'part') {
                 document.getElementById('edit-part-id').value = '';
                 document.getElementById('adm-part-name').value = '';
                 document.getElementById('adm-part-link').value = '';
@@ -3751,7 +3801,7 @@
                 setCleanImgSrc(document.getElementById('preview-part-logo'), '', 'logo');
                 document.getElementById('save-part-btn').textContent = 'Save Partner / Sponsor';
                 document.getElementById('cancel-part-btn').classList.add('hidden');
-            } else if (type === 'wildrounds') {
+            } else if (kind === 'wildrounds') {
                 document.getElementById('edit-wr-id').value = '';
                 document.getElementById('adm-wr-team').value = '';
                 document.getElementById('adm-wr-year').value = '';
@@ -3760,7 +3810,7 @@
                 document.getElementById('adm-wr-notes').value = '';
                 document.getElementById('save-wr-btn').textContent = 'Add / Save Wildrounds Team';
                 document.getElementById('cancel-wr-btn').classList.add('hidden');
-            } else if (type === 'wrPlayer') {
+            } else if (kind === 'wrPlayer') {
                 document.getElementById('edit-wr-player-id').value = '';
                 document.getElementById('adm-wr-player-ign').value = '';
                 document.getElementById('adm-wr-player-region').value = 'PH';
@@ -3771,7 +3821,7 @@
                 document.getElementById('adm-wr-player-achievements').value = '';
                 document.getElementById('save-wr-player-btn').textContent = 'Add / Save Player to Wildrounds Team';
                 document.getElementById('cancel-wr-player-btn').classList.add('hidden');
-            } else if (type === 'ranking') {
+            } else if (kind === 'ranking') {
                 document.getElementById('edit-rank-id').value = '';
                 document.getElementById('adm-rank-ign').value = '';
                 document.getElementById('adm-rank-team').value = '';
@@ -3783,7 +3833,7 @@
                 document.getElementById('adm-rank-gp').value = '';
                 document.getElementById('save-rank-btn').textContent = 'Add / Save Player Ranking';
                 document.getElementById('cancel-rank-btn').classList.add('hidden');
-            } else if (type === 'wrRanking') {
+            } else if (kind === 'wrRanking') {
                 document.getElementById('edit-wrrank-id').value = '';
                 document.getElementById('adm-wrrank-ign').value = '';
                 document.getElementById('adm-wrrank-team').value = '';
@@ -3804,19 +3854,26 @@
             const link = document.getElementById('adm-news-link').value.trim();
             const desc = document.getElementById('adm-news-desc').value.trim();
             if (!title) return alert('Enter announcement title.');
-            const ref = id ? db.ref(`guiangHub/news/${id}`) : db.ref('guiangHub/news').push();
-            ref.set({ title, link, desc, createdAt: id ? (state.news.find(x => x.id === id)?.createdAt || Date.now()) : Date.now() })
-                .then(() => { resetForm('news'); setAdminStatus('News saved.'); });
+            const payload = { title, link, desc };
+            const req = id ? db.ref(`guiangHub/news/${id}`).update(payload) : db.ref('guiangHub/news').push({ ...payload, createdAt: Date.now() });
+            req.then(() => { resetForm('news'); setAdminStatus('News saved.'); });
         }
         function editNews(id) {
-            const item = state.news.find(x => x.id === id);
-            if (!item) return;
-            document.getElementById('edit-news-id').value = id;
-            document.getElementById('adm-news-title').value = item.title || '';
-            document.getElementById('adm-news-link').value = item.link || '';
-            document.getElementById('adm-news-desc').value = item.desc || '';
+            const n = state.news.find(x => x.id === id);
+            if (!n) return;
+            document.getElementById('edit-news-id').value = n.id;
+            document.getElementById('adm-news-title').value = n.title || '';
+            document.getElementById('adm-news-link').value = n.link || '';
+            document.getElementById('adm-news-desc').value = n.desc || '';
             document.getElementById('save-news-btn').textContent = 'Update News';
             document.getElementById('cancel-news-btn').classList.remove('hidden');
+        }
+        function deleteNews(id) {
+            if (!confirm('Delete this announcement?')) return;
+            db.ref(`guiangHub/news/${id}`).remove().then(() => {
+                if (document.getElementById('edit-news-id').value === id) resetForm('news');
+                setAdminStatus('News deleted.');
+            });
         }
 
         function saveAchievement() {
@@ -3825,44 +3882,58 @@
             const date = document.getElementById('adm-ach-date').value.trim();
             const desc = document.getElementById('adm-ach-desc').value.trim();
             if (!title) return alert('Enter achievement title.');
-            const ref = id ? db.ref(`guiangHub/achievements/${id}`) : db.ref('guiangHub/achievements').push();
-            ref.set({ title, date, desc, createdAt: id ? (state.achievements.find(x => x.id === id)?.createdAt || Date.now()) : Date.now() })
-                .then(() => { resetForm('ach'); setAdminStatus('Achievement saved.'); });
+            const payload = { title, date, desc };
+            const req = id ? db.ref(`guiangHub/achievements/${id}`).update(payload) : db.ref('guiangHub/achievements').push({ ...payload, createdAt: Date.now() });
+            req.then(() => { resetForm('ach'); setAdminStatus('Achievement saved.'); });
         }
         function editAchievement(id) {
-            const item = state.achievements.find(x => x.id === id);
-            if (!item) return;
-            document.getElementById('edit-ach-id').value = id;
-            document.getElementById('adm-ach-title').value = item.title || '';
-            document.getElementById('adm-ach-date').value = item.date || '';
-            document.getElementById('adm-ach-desc').value = item.desc || '';
+            const a = state.achievements.find(x => x.id === id);
+            if (!a) return;
+            document.getElementById('edit-ach-id').value = a.id;
+            document.getElementById('adm-ach-title').value = a.title || '';
+            document.getElementById('adm-ach-date').value = a.date || '';
+            document.getElementById('adm-ach-desc').value = a.desc || '';
             document.getElementById('save-ach-btn').textContent = 'Update Achievement';
             document.getElementById('cancel-ach-btn').classList.remove('hidden');
+        }
+        function deleteAchievement(id) {
+            if (!confirm('Delete this achievement?')) return;
+            db.ref(`guiangHub/achievements/${id}`).remove().then(() => {
+                if (document.getElementById('edit-ach-id').value === id) resetForm('ach');
+                setAdminStatus('Achievement deleted.');
+            });
         }
 
         function saveVideo() {
             const id = document.getElementById('edit-vid-id').value;
             const title = document.getElementById('adm-vid-title').value.trim();
             const url = document.getElementById('adm-vid-url').value.trim();
-            if (!title || !url) return alert('Enter video title and YouTube URL.');
-            const ref = id ? db.ref(`guiangHub/videos/${id}`) : db.ref('guiangHub/videos').push();
-            ref.set({ title, url, createdAt: id ? (state.videos.find(x => x.id === id)?.createdAt || Date.now()) : Date.now() })
-                .then(() => { resetForm('vid'); setAdminStatus('Video saved.'); });
+            if (!title || !url) return alert('Enter video title and URL.');
+            const payload = { title, url };
+            const req = id ? db.ref(`guiangHub/videos/${id}`).update(payload) : db.ref('guiangHub/videos').push({ ...payload, createdAt: Date.now() });
+            req.then(() => { resetForm('vid'); setAdminStatus('Video saved.'); });
         }
         function editVideo(id) {
-            const item = state.videos.find(x => x.id === id);
-            if (!item) return;
-            document.getElementById('edit-vid-id').value = id;
-            document.getElementById('adm-vid-title').value = item.title || '';
-            document.getElementById('adm-vid-url').value = item.url || '';
+            const v = state.videos.find(x => x.id === id);
+            if (!v) return;
+            document.getElementById('edit-vid-id').value = v.id;
+            document.getElementById('adm-vid-title').value = v.title || '';
+            document.getElementById('adm-vid-url').value = v.url || '';
             document.getElementById('save-vid-btn').textContent = 'Update Video';
             document.getElementById('cancel-vid-btn').classList.remove('hidden');
+        }
+        function deleteVideo(id) {
+            if (!confirm('Delete this video?')) return;
+            db.ref(`guiangHub/videos/${id}`).remove().then(() => {
+                if (document.getElementById('edit-vid-id').value === id) resetForm('vid');
+                setAdminStatus('Video deleted.');
+            });
         }
 
         function saveScrim() {
             const id = document.getElementById('edit-scrim-id').value;
             const slotType = document.getElementById('adm-scrim-type').value;
-            const game = document.getElementById('adm-scrim-game').value.trim() || 'Wild Rift';
+            const game = document.getElementById('adm-scrim-game').value.trim();
             const time = document.getElementById('adm-scrim-time').value.trim();
             const teamA = document.getElementById('adm-scrim-team-a').value.trim();
             const recA = document.getElementById('adm-scrim-rec-a').value.trim();
@@ -3871,63 +3942,58 @@
             const recB = document.getElementById('adm-scrim-rec-b').value.trim();
             const logoB = document.getElementById('adm-scrim-logo-b').value.trim();
             const status = document.getElementById('adm-scrim-status').value;
-            const scoreARaw = document.getElementById('adm-scrim-score-a').value.trim();
-            const scoreBRaw = document.getElementById('adm-scrim-score-b').value.trim();
-            const extraNote = document.getElementById('adm-scrim-teams').value.trim();
+            const scoreARaw = document.getElementById('adm-scrim-score-a').value;
+            const scoreBRaw = document.getElementById('adm-scrim-score-b').value;
+            const teams = document.getElementById('adm-scrim-teams').value.trim() || ((teamA || teamB) ? `${teamA || 'Team A'} vs ${teamB || 'Team B'}` : '');
 
-            if (!time) return alert('Enter Day & Time.');
-            if (!teamA && !teamB && !extraNote) return alert('Enter at least Team A or Team B.');
+            if (!time) return alert('Enter schedule day & time.');
 
-            const teamsSummary = extraNote || `${teamA || 'Team A'} vs ${teamB || 'Team B'}`;
             const scoreA = scoreARaw !== '' ? parseInt(scoreARaw, 10) : null;
             const scoreB = scoreBRaw !== '' ? parseInt(scoreBRaw, 10) : null;
 
-            const ref = id ? db.ref(`guiangHub/scrims/${id}`) : db.ref('guiangHub/scrims').push();
-            ref.set({
-                slotType,
-                game,
-                time,
-                teamA: teamA || 'Team A',
-                recA,
-                logoA,
-                teamB: teamB || 'Team B',
-                recB,
-                logoB,
+            const payload = {
+                slotType, game, time,
+                teamA, recA, logoA,
+                teamB, recB, logoB,
                 status,
-                scoreA: Number.isFinite(scoreA) ? scoreA : null,
-                scoreB: Number.isFinite(scoreB) ? scoreB : null,
-                teams: teamsSummary,
-                createdAt: id ? (state.scrims.find(x => x.id === id)?.createdAt || Date.now()) : Date.now()
-            }).then(() => {
-                resetForm('scrim');
-                setAdminStatus('Scrim / Tournament schedule saved.');
-            }).catch(err => {
-                setAdminStatus('Error saving schedule: ' + err.message, true);
-            });
+                scoreA: Number.isNaN(scoreA) ? null : scoreA,
+                scoreB: Number.isNaN(scoreB) ? null : scoreB,
+                teams
+            };
+
+            const req = id ? db.ref(`guiangHub/scrims/${id}`).update(payload) : db.ref('guiangHub/scrims').push({ ...payload, createdAt: Date.now() });
+            req.then(() => { resetForm('scrim'); setAdminStatus('Schedule slot saved.'); });
         }
         function editScrim(id) {
-            const item = state.scrims.find(x => x.id === id);
-            if (!item) return;
-            const parsed = parseScrimTeamsFallback(item);
-            document.getElementById('edit-scrim-id').value = id;
-            document.getElementById('adm-scrim-type').value = item.slotType || 'Scrim';
-            document.getElementById('adm-scrim-game').value = item.game || '';
-            document.getElementById('adm-scrim-time').value = item.time || '';
-            document.getElementById('adm-scrim-team-a').value = parsed.teamA;
-            document.getElementById('adm-scrim-rec-a').value = parsed.recA;
-            document.getElementById('adm-scrim-logo-a').value = item.logoA || '';
-            setCleanImgSrc(document.getElementById('preview-scrim-logo-a'), item.logoA || '', 'logo');
-            document.getElementById('adm-scrim-team-b').value = parsed.teamB;
-            document.getElementById('adm-scrim-rec-b').value = parsed.recB;
-            document.getElementById('adm-scrim-logo-b').value = item.logoB || '';
-            setCleanImgSrc(document.getElementById('preview-scrim-logo-b'), item.logoB || '', 'logo');
-            document.getElementById('adm-scrim-status').value = item.status || 'INCOMING';
-            document.getElementById('adm-scrim-score-a').value = parsed.scoreA !== null ? String(parsed.scoreA) : '';
-            document.getElementById('adm-scrim-score-b').value = parsed.scoreB !== null ? String(parsed.scoreB) : '';
-            document.getElementById('adm-scrim-teams').value = item.teams || '';
+            const s = state.scrims.find(x => x.id === id);
+            if (!s) return;
+            const info = parseScrimTeamsFallback(s);
+            document.getElementById('edit-scrim-id').value = s.id;
+            document.getElementById('adm-scrim-type').value = s.slotType || 'Scrim';
+            document.getElementById('adm-scrim-game').value = s.game || '';
+            document.getElementById('adm-scrim-time').value = s.time || '';
+            document.getElementById('adm-scrim-team-a').value = s.teamA || (info.teamA !== 'Team A' ? info.teamA : '');
+            document.getElementById('adm-scrim-rec-a').value = info.recA || '';
+            document.getElementById('adm-scrim-logo-a').value = s.logoA || '';
+            setCleanImgSrc(document.getElementById('preview-scrim-logo-a'), s.logoA || info.logoA, 'logo');
+            document.getElementById('adm-scrim-team-b').value = s.teamB || (info.teamB !== 'Team B' ? info.teamB : '');
+            document.getElementById('adm-scrim-rec-b').value = info.recB || '';
+            document.getElementById('adm-scrim-logo-b').value = s.logoB || '';
+            setCleanImgSrc(document.getElementById('preview-scrim-logo-b'), s.logoB || info.logoB, 'logo');
+            document.getElementById('adm-scrim-status').value = s.status || 'INCOMING';
+            document.getElementById('adm-scrim-score-a').value = info.scoreA !== null ? info.scoreA : '';
+            document.getElementById('adm-scrim-score-b').value = info.scoreB !== null ? info.scoreB : '';
+            document.getElementById('adm-scrim-teams').value = s.teams || '';
             toggleScrimFinalScoreInputs();
             document.getElementById('save-scrim-btn').textContent = 'Update Schedule Slot';
             document.getElementById('cancel-scrim-btn').classList.remove('hidden');
+        }
+        function deleteScrim(id) {
+            if (!confirm('Delete this schedule slot?')) return;
+            db.ref(`guiangHub/scrims/${id}`).remove().then(() => {
+                if (document.getElementById('edit-scrim-id').value === id) resetForm('scrim');
+                setAdminStatus('Schedule slot deleted.');
+            });
         }
 
         function saveTeamGroup() {
@@ -3936,55 +4002,61 @@
             const achievements = document.getElementById('adm-group-achievements').value.trim();
             const logo = document.getElementById('adm-group-logo').value.trim();
             if (!name) return alert('Enter group name.');
-            const ref = id ? db.ref(`guiangHub/groups/${id}`) : db.ref('guiangHub/groups').push();
-            ref.set({ name, achievements, logo, createdAt: id ? (state.groups.find(x => x.id === id)?.createdAt || Date.now()) : Date.now() })
-                .then(() => {
-                    if (!id) selectedGroupId = ref.key;
-                    resetForm('group');
-                    setAdminStatus('Team group saved.');
-                });
+            const payload = { name, achievements, logo };
+            const req = id ? db.ref(`guiangHub/groups/${id}`).update(payload) : db.ref('guiangHub/groups').push({ ...payload, createdAt: Date.now() });
+            req.then(() => { resetForm('group'); setAdminStatus('Team group saved.'); });
         }
         function editTeamGroup(id) {
-            const item = state.groups.find(x => x.id === id);
-            if (!item) return;
-            document.getElementById('edit-group-id').value = id;
-            document.getElementById('adm-group-name').value = item.name || '';
-            document.getElementById('adm-group-achievements').value = item.achievements || '';
-            document.getElementById('adm-group-logo').value = item.logo || '';
-            setCleanImgSrc(document.getElementById('preview-group-logo'), item.logo, 'logo');
+            const g = state.groups.find(x => x.id === id);
+            if (!g) return;
+            document.getElementById('edit-group-id').value = g.id;
+            document.getElementById('adm-group-name').value = g.name || '';
+            document.getElementById('adm-group-achievements').value = g.achievements || '';
+            document.getElementById('adm-group-logo').value = g.logo || '';
+            setCleanImgSrc(document.getElementById('preview-group-logo'), g.logo, 'logo');
             document.getElementById('save-group-btn').textContent = 'Update Team Group';
             document.getElementById('cancel-group-btn').classList.remove('hidden');
+        }
+        function deleteTeamGroup(id) {
+            if (!confirm('Delete this team group?')) return;
+            db.ref(`guiangHub/groups/${id}`).remove().then(() => {
+                if (document.getElementById('edit-group-id').value === id) resetForm('group');
+                setAdminStatus('Team group deleted.');
+            });
         }
 
         function saveSubTeam() {
             const id = document.getElementById('edit-subteam-id').value;
             const groupId = document.getElementById('adm-subteam-group').value;
             const name = document.getElementById('adm-subteam-name').value.trim();
-            const game = document.getElementById('adm-subteam-game').value.trim() || 'Wild Rift';
+            const game = document.getElementById('adm-subteam-game').value.trim();
             const achievements = document.getElementById('adm-subteam-achievements').value.trim();
             const logo = document.getElementById('adm-subteam-logo').value.trim();
-            if (!groupId) return alert('Create a Team Group first.');
+            if (!groupId) return alert('Create a team group first.');
             if (!name) return alert('Enter team name.');
-            const ref = id ? db.ref(`guiangHub/teams/${id}`) : db.ref('guiangHub/teams').push();
-            ref.set({ groupId, name, game, achievements, logo, createdAt: id ? (state.teams.find(x => x.id === id)?.createdAt || Date.now()) : Date.now() })
-                .then(() => {
-                    selectedGroupId = groupId;
-                    resetForm('subteam');
-                    setAdminStatus('Team inside group saved.');
-                });
+            const payload = { groupId, name, game, achievements, logo };
+            const req = id ? db.ref(`guiangHub/teams/${id}`).update(payload) : db.ref('guiangHub/teams').push({ ...payload, createdAt: Date.now() });
+            req.then(() => { resetForm('subteam'); setAdminStatus('Team saved.'); });
         }
         function editSubTeam(id) {
-            const item = state.teams.find(x => x.id === id);
-            if (!item) return;
-            document.getElementById('edit-subteam-id').value = id;
-            document.getElementById('adm-subteam-group').value = item.groupId || '';
-            document.getElementById('adm-subteam-name').value = item.name || '';
-            document.getElementById('adm-subteam-game').value = item.game || '';
-            document.getElementById('adm-subteam-achievements').value = item.achievements || '';
-            document.getElementById('adm-subteam-logo').value = item.logo || '';
-            setCleanImgSrc(document.getElementById('preview-subteam-logo'), item.logo, 'logo');
+            const t = state.teams.find(x => x.id === id);
+            if (!t) return;
+            document.getElementById('edit-subteam-id').value = t.id;
+            document.getElementById('adm-subteam-group').value = t.groupId || '';
+            document.getElementById('adm-subteam-name').value = t.name || '';
+            document.getElementById('adm-subteam-game').value = t.game || '';
+            document.getElementById('adm-subteam-achievements').value = t.achievements || '';
+            document.getElementById('adm-subteam-logo').value = t.logo || '';
+            setCleanImgSrc(document.getElementById('preview-subteam-logo'), t.logo, 'logo');
             document.getElementById('save-subteam-btn').textContent = 'Update Team';
             document.getElementById('cancel-subteam-btn').classList.remove('hidden');
+        }
+        function deleteSubTeam(id) {
+            if (!confirm('Delete this team?')) return;
+            db.ref(`guiangHub/teams/${id}`).remove().then(() => {
+                if (document.getElementById('edit-subteam-id').value === id) resetForm('subteam');
+                setAdminStatus('Team deleted.');
+            });
         }
 
         function savePlayer() {
@@ -3992,43 +4064,39 @@
             const teamId = document.getElementById('adm-player-team').value;
             const ign = document.getElementById('adm-player-ign').value.trim();
             const role = document.getElementById('adm-player-role').value;
-            const region = (document.getElementById('adm-player-region').value || 'PH').trim().toUpperCase();
+            const region = (document.getElementById('adm-player-region').value.trim() || 'PH').toUpperCase();
             const gold = document.getElementById('adm-player-gold').value.trim();
             const mvp = parseInt(document.getElementById('adm-player-mvp').value, 10) || 0;
             const pfp = document.getElementById('adm-player-pfp').value.trim();
             const achievements = document.getElementById('adm-player-achievements').value.trim();
-            if (!teamId) return alert('Create a Team first.');
-            if (!ign) return alert('Enter Player IGN.');
-            const existing = id ? state.players.find(x => x.id === id) : null;
-            const ref = id ? db.ref(`guiangHub/players/${id}`) : db.ref('guiangHub/players').push();
-            ref.set({
-                teamId,
-                ign,
-                role,
-                region,
-                gold,
-                mvp,
-                pfp,
-                achievements,
-                isWildrounds: false,
-                createdAt: existing?.createdAt || Date.now()
-            }).then(() => { resetForm('player'); setAdminStatus('Player saved.'); });
+            if (!teamId) return alert('Create a team first.');
+            if (!ign) return alert('Enter player IGN.');
+            const payload = { teamId, ign, role, region, gold, mvp, pfp, achievements, isWildrounds: false };
+            const req = id ? db.ref(`guiangHub/players/${id}`).update(payload) : db.ref('guiangHub/players').push({ ...payload, createdAt: Date.now() });
+            req.then(() => { resetForm('player'); setAdminStatus('Player saved.'); });
         }
         function editPlayer(id) {
-            const item = state.players.find(x => x.id === id);
-            if (!item) return;
-            document.getElementById('edit-player-id').value = id;
-            if (item.teamId) document.getElementById('adm-player-team').value = item.teamId;
-            document.getElementById('adm-player-ign').value = item.ign || '';
-            document.getElementById('adm-player-role').value = item.role || 'Baron';
-            document.getElementById('adm-player-region').value = item.region || 'PH';
-            document.getElementById('adm-player-gold').value = item.gold || '';
-            document.getElementById('adm-player-mvp').value = item.mvp || '';
-            document.getElementById('adm-player-pfp').value = item.pfp || '';
-            document.getElementById('adm-player-achievements').value = item.achievements || '';
-            setCleanImgSrc(document.getElementById('preview-player-pfp'), item.pfp, 'player');
+            const p = state.players.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('edit-player-id').value = p.id;
+            document.getElementById('adm-player-team').value = p.teamId || '';
+            document.getElementById('adm-player-ign').value = p.ign || '';
+            document.getElementById('adm-player-role').value = p.role || 'Baron';
+            document.getElementById('adm-player-region').value = p.region || 'PH';
+            document.getElementById('adm-player-gold').value = p.gold || '';
+            document.getElementById('adm-player-mvp').value = p.mvp || '';
+            document.getElementById('adm-player-pfp').value = p.pfp || '';
+            setCleanImgSrc(document.getElementById('preview-player-pfp'), p.pfp, 'player');
+            document.getElementById('adm-player-achievements').value = p.achievements || '';
             document.getElementById('save-player-btn').textContent = 'Update Player';
             document.getElementById('cancel-player-btn').classList.remove('hidden');
+        }
+        function deletePlayer(id) {
+            if (!confirm('Delete this player?')) return;
+            db.ref(`guiangHub/players/${id}`).remove().then(() => {
+                if (document.getElementById('edit-player-id').value === id) resetForm('player');
+                setAdminStatus('Player deleted.');
+            });
         }
 
         function saveMatch() {
@@ -4045,49 +4113,57 @@
             const teamLogo = document.getElementById('adm-m-team-logo').value.trim();
             const oppLogo = document.getElementById('adm-m-opp-logo').value.trim();
             const type = document.getElementById('adm-m-type').value;
-            const wrTrack = type === 'Wildrounds' ? (document.getElementById('adm-m-wr-track').value || 'Community') : '';
+            const wrTrack = type === 'Wildrounds' ? document.getElementById('adm-m-wr-track').value : '';
             const result = document.getElementById('adm-m-result').value;
             const date = document.getElementById('adm-m-date').value.trim();
             const blueData = document.getElementById('adm-m-blue').value.trim();
             const redData = document.getElementById('adm-m-red').value.trim();
             if (!team || !opponent) return alert('Enter both Team A and Team B.');
-            const ref = id ? db.ref(`guiangHub/matches/${id}`) : db.ref('guiangHub/matches').push();
-            ref.set({
+            const payload = {
                 team, opponent, score,
                 teamBans, oppBans,
                 teamGold, oppGold,
                 teamKda, oppKda,
                 teamLogo, oppLogo,
-                type, wrTrack, result, date, blueData, redData,
-                createdAt: id ? (state.matches[id]?.createdAt || Date.now()) : Date.now()
-            }).then(() => { resetForm('match'); setAdminStatus('Match saved.'); });
+                type, wrTrack, result, date,
+                blueData, redData
+            };
+            const req = id ? db.ref(`guiangHub/matches/${id}`).update(payload) : db.ref('guiangHub/matches').push({ ...payload, createdAt: Date.now() });
+            req.then(() => { resetForm('match'); setAdminStatus('Match saved.'); });
         }
         function editMatch(id) {
-            const item = state.matches[id];
-            if (!item) return;
+            const m = state.matches[id];
+            if (!m) return;
             document.getElementById('edit-match-id').value = id;
-            document.getElementById('adm-m-team').value = item.team || '';
-            document.getElementById('adm-m-opp').value = item.opponent || '';
-            document.getElementById('adm-m-score').value = item.score || '';
-            document.getElementById('adm-m-team-bans').value = item.teamBans || '';
-            document.getElementById('adm-m-opp-bans').value = item.oppBans || '';
-            document.getElementById('adm-m-team-gold').value = item.teamGold || '';
-            document.getElementById('adm-m-opp-gold').value = item.oppGold || '';
-            document.getElementById('adm-m-team-kda').value = item.teamKda || '';
-            document.getElementById('adm-m-opp-kda').value = item.oppKda || '';
-            document.getElementById('adm-m-team-logo').value = item.teamLogo || '';
-            document.getElementById('adm-m-opp-logo').value = item.oppLogo || '';
-            setCleanImgSrc(document.getElementById('preview-m-team-logo'), item.teamLogo, 'logo');
-            setCleanImgSrc(document.getElementById('preview-m-opp-logo'), item.oppLogo, 'logo');
-            document.getElementById('adm-m-type').value = item.type || 'Tournament';
-            document.getElementById('adm-m-wr-track').value = item.wrTrack || 'Community';
+            document.getElementById('adm-m-team').value = m.team || '';
+            document.getElementById('adm-m-opp').value = m.opponent || '';
+            document.getElementById('adm-m-score').value = m.score || '';
+            document.getElementById('adm-m-team-bans').value = m.teamBans || '';
+            document.getElementById('adm-m-opp-bans').value = m.oppBans || '';
+            document.getElementById('adm-m-team-gold').value = m.teamGold || '';
+            document.getElementById('adm-m-opp-gold').value = m.oppGold || '';
+            document.getElementById('adm-m-team-kda').value = m.teamKda || '';
+            document.getElementById('adm-m-opp-kda').value = m.oppKda || '';
+            document.getElementById('adm-m-team-logo').value = m.teamLogo || '';
+            document.getElementById('adm-m-opp-logo').value = m.oppLogo || '';
+            setCleanImgSrc(document.getElementById('preview-m-team-logo'), m.teamLogo, 'logo');
+            setCleanImgSrc(document.getElementById('preview-m-opp-logo'), m.oppLogo, 'logo');
+            document.getElementById('adm-m-type').value = m.type || 'Tournament';
+            document.getElementById('adm-m-wr-track').value = m.wrTrack || 'Community';
             toggleWildroundsMatchTrackField();
-            document.getElementById('adm-m-result').value = item.result || 'Win';
-            document.getElementById('adm-m-date').value = item.date || '';
-            document.getElementById('adm-m-blue').value = item.blueData || '';
-            document.getElementById('adm-m-red').value = item.redData || '';
+            document.getElementById('adm-m-result').value = m.result || 'Win';
+            document.getElementById('adm-m-date').value = m.date || '';
+            document.getElementById('adm-m-blue').value = m.blueData || '';
+            document.getElementById('adm-m-red').value = m.redData || '';
             document.getElementById('save-match-btn').textContent = 'Update Match';
             document.getElementById('cancel-match-btn').classList.remove('hidden');
+        }
+        function deleteMatch(id) {
+            if (!confirm('Delete this match?')) return;
+            db.ref(`guiangHub/matches/${id}`).remove().then(() => {
+                if (document.getElementById('edit-match-id').value === id) resetForm('match');
+                setAdminStatus('Match deleted.');
+            });
         }
 
         function savePartner() {
@@ -4096,20 +4172,27 @@
             const link = document.getElementById('adm-part-link').value.trim();
             const logo = document.getElementById('adm-part-logo').value.trim();
             if (!name) return alert('Enter partner/sponsor name.');
-            const ref = id ? db.ref(`guiangHub/partners/${id}`) : db.ref('guiangHub/partners').push();
-            ref.set({ name, link, logo, createdAt: id ? (state.partners.find(x => x.id === id)?.createdAt || Date.now()) : Date.now() })
-                .then(() => { resetForm('part'); setAdminStatus('Sponsor / Partner saved.'); });
+            const payload = { name, link, logo };
+            const req = id ? db.ref(`guiangHub/partners/${id}`).update(payload) : db.ref('guiangHub/partners').push({ ...payload, createdAt: Date.now() });
+            req.then(() => { resetForm('part'); setAdminStatus('Partner / Sponsor saved.'); });
         }
         function editPartner(id) {
-            const item = state.partners.find(x => x.id === id);
-            if (!item) return;
-            document.getElementById('edit-part-id').value = id;
-            document.getElementById('adm-part-name').value = item.name || '';
-            document.getElementById('adm-part-link').value = item.link || '';
-            document.getElementById('adm-part-logo').value = item.logo || '';
-            setCleanImgSrc(document.getElementById('preview-part-logo'), item.logo, 'logo');
+            const p = state.partners.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('edit-part-id').value = p.id;
+            document.getElementById('adm-part-name').value = p.name || '';
+            document.getElementById('adm-part-link').value = p.link || '';
+            document.getElementById('adm-part-logo').value = p.logo || '';
+            setCleanImgSrc(document.getElementById('preview-part-logo'), p.logo, 'logo');
             document.getElementById('save-part-btn').textContent = 'Update Partner / Sponsor';
             document.getElementById('cancel-part-btn').classList.remove('hidden');
+        }
+        function deletePartner(id) {
+            if (!confirm('Delete this partner/sponsor?')) return;
+            db.ref(`guiangHub/partners/${id}`).remove().then(() => {
+                if (document.getElementById('edit-part-id').value === id) resetForm('part');
+                setAdminStatus('Partner / Sponsor deleted.');
+            });
         }
 
         function saveWildroundsTeam() {
@@ -4120,27 +4203,31 @@
             const logo = document.getElementById('adm-wr-logo').value.trim();
             const notes = document.getElementById('adm-wr-notes').value.trim();
             if (!name) return alert('Enter Wildrounds team name.');
-            const ref = id ? db.ref(`guiangHub/wildroundsTeams/${id}`) : db.ref('guiangHub/wildroundsTeams').push();
-            ref.set({
-                track, name, year, logo, notes,
-                createdAt: id ? (state.wildroundsTeams.find(x => x.id === id)?.createdAt || Date.now()) : Date.now()
-            }).then(() => {
-                resetForm('wildrounds');
-                setAdminStatus('Wildrounds International team saved.');
-            });
+            const payload = { track, name, year, logo, notes };
+            const req = id
+                ? db.ref(`guiangHub/wildroundsTeams/${id}`).update(payload)
+                : db.ref('guiangHub/wildroundsTeams').push({ ...payload, createdAt: Date.now() });
+            req.then(() => { resetForm('wildrounds'); setAdminStatus('Wildrounds team saved.'); });
         }
         function editWildroundsTeam(id) {
-            const item = state.wildroundsTeams.find(x => x.id === id);
-            if (!item) return;
-            document.getElementById('edit-wr-id').value = id;
-            document.getElementById('adm-wr-track').value = item.track || 'Community Track Team';
-            document.getElementById('adm-wr-team').value = item.name || '';
-            document.getElementById('adm-wr-year').value = item.year || '';
-            document.getElementById('adm-wr-logo').value = item.logo || '';
-            setCleanImgSrc(document.getElementById('preview-wr-logo'), item.logo, 'logo');
-            document.getElementById('adm-wr-notes').value = item.notes || '';
+            const w = state.wildroundsTeams.find(x => x.id === id);
+            if (!w) return;
+            document.getElementById('edit-wr-id').value = w.id;
+            document.getElementById('adm-wr-track').value = w.track || 'Community Track Team';
+            document.getElementById('adm-wr-team').value = w.name || '';
+            document.getElementById('adm-wr-year').value = w.year || '';
+            document.getElementById('adm-wr-logo').value = w.logo || '';
+            setCleanImgSrc(document.getElementById('preview-wr-logo'), w.logo, 'logo');
+            document.getElementById('adm-wr-notes').value = w.notes || '';
             document.getElementById('save-wr-btn').textContent = 'Update Wildrounds Team';
             document.getElementById('cancel-wr-btn').classList.remove('hidden');
+        }
+        function deleteWildroundsTeam(id) {
+            if (!confirm('Delete this Wildrounds team?')) return;
+            db.ref(`guiangHub/wildroundsTeams/${id}`).remove().then(() => {
+                if (document.getElementById('edit-wr-id').value === id) resetForm('wildrounds');
+                setAdminStatus('Wildrounds team deleted.');
+            });
         }
 
         function saveWrPlayer() {
@@ -4149,16 +4236,16 @@
             const wrTeam = state.wildroundsTeams.find(w => w.id === wrTeamId);
             const ign = document.getElementById('adm-wr-player-ign').value.trim();
             const role = document.getElementById('adm-wr-player-role').value;
-            const region = (document.getElementById('adm-wr-player-region').value || 'PH').trim().toUpperCase();
+            const region = (document.getElementById('adm-wr-player-region').value.trim() || 'PH').toUpperCase();
             const gold = document.getElementById('adm-wr-player-gold').value.trim();
             const mvp = parseInt(document.getElementById('adm-wr-player-mvp').value, 10) || 0;
             const pfp = document.getElementById('adm-wr-player-pfp').value.trim();
             const achievements = document.getElementById('adm-wr-player-achievements').value.trim();
-            if (!wrTeamId || !wrTeam) return alert('Create a Wildrounds Team first under 10A.');
-            if (!ign) return alert('Enter Player IGN.');
-            const existing = id ? state.players.find(x => x.id === id) : null;
-            const ref = id ? db.ref(`guiangHub/players/${id}`) : db.ref('guiangHub/players').push();
-            ref.set({
+
+            if (!wrTeamId || !wrTeam) return alert('Add a Wildrounds team in Section 10A first.');
+            if (!ign) return alert('Enter player IGN.');
+
+            const payload = {
                 wrTeamId,
                 wrTeamName: wrTeam.name,
                 ign,
@@ -4168,28 +4255,36 @@
                 mvp,
                 pfp,
                 achievements,
-                isWildrounds: true,
-                createdAt: existing?.createdAt || Date.now()
-            }).then(() => {
-                resetForm('wrPlayer');
-                setAdminStatus(`Player "${ign}" saved to ${wrTeam.name}.`);
-            });
+                isWildrounds: true
+            };
+
+            const req = id
+                ? db.ref(`guiangHub/players/${id}`).update(payload)
+                : db.ref('guiangHub/players').push({ ...payload, createdAt: Date.now() });
+            req.then(() => { resetForm('wrPlayer'); setAdminStatus('Wildrounds player saved.'); });
         }
         function editWrPlayer(id) {
-            const item = state.players.find(x => x.id === id);
-            if (!item) return;
-            document.getElementById('edit-wr-player-id').value = id;
-            if (item.wrTeamId) document.getElementById('adm-wr-player-team').value = item.wrTeamId;
-            document.getElementById('adm-wr-player-ign').value = item.ign || '';
-            document.getElementById('adm-wr-player-role').value = item.role || 'Baron';
-            document.getElementById('adm-wr-player-region').value = item.region || 'PH';
-            document.getElementById('adm-wr-player-gold').value = item.gold || '';
-            document.getElementById('adm-wr-player-mvp').value = item.mvp || '';
-            document.getElementById('adm-wr-player-pfp').value = item.pfp || '';
-            setCleanImgSrc(document.getElementById('preview-wr-player-pfp'), item.pfp, 'player');
-            document.getElementById('adm-wr-player-achievements').value = item.achievements || '';
+            const p = state.players.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('edit-wr-player-id').value = p.id;
+            if (p.wrTeamId) document.getElementById('adm-wr-player-team').value = p.wrTeamId;
+            document.getElementById('adm-wr-player-ign').value = p.ign || '';
+            document.getElementById('adm-wr-player-role').value = p.role || 'Baron';
+            document.getElementById('adm-wr-player-region').value = p.region || 'PH';
+            document.getElementById('adm-wr-player-gold').value = p.gold || '';
+            document.getElementById('adm-wr-player-mvp').value = p.mvp || '';
+            document.getElementById('adm-wr-player-pfp').value = p.pfp || '';
+            setCleanImgSrc(document.getElementById('preview-wr-player-pfp'), p.pfp, 'player');
+            document.getElementById('adm-wr-player-achievements').value = p.achievements || '';
             document.getElementById('save-wr-player-btn').textContent = 'Update Wildrounds Player';
             document.getElementById('cancel-wr-player-btn').classList.remove('hidden');
+        }
+        function deleteWrPlayer(id) {
+            if (!confirm('Remove this player from the Wildrounds team?')) return;
+            db.ref(`guiangHub/players/${id}`).remove().then(() => {
+                if (document.getElementById('edit-wr-player-id').value === id) resetForm('wrPlayer');
+                setAdminStatus('Wildrounds player removed.');
+            });
         }
 
         function saveCustomRanking() {
@@ -4204,30 +4299,34 @@
             const gold = document.getElementById('adm-rank-gold').value.trim();
             const gp = parseInt(document.getElementById('adm-rank-gp').value, 10) || 1;
             if (!ign) return alert('Enter Player IGN.');
-            const ref = id ? db.ref(`guiangHub/customRankings/${id}`) : db.ref('guiangHub/customRankings').push();
-            ref.set({
-                mode, ign, team, avgKda, k, d, a, gold, gp,
-                createdAt: id ? (state.customRankings.find(x => x.id === id)?.createdAt || Date.now()) : Date.now()
-            }).then(() => {
-                resetForm('ranking');
-                setAdminStatus('Player ranking saved.');
-            });
+            const payload = { mode, ign, team, avgKda, k, d, a, gold, gp };
+            const req = id
+                ? db.ref(`guiangHub/customRankings/${id}`).update(payload)
+                : db.ref('guiangHub/customRankings').push({ ...payload, createdAt: Date.now() });
+            req.then(() => { resetForm('ranking'); setAdminStatus('Player ranking entry saved.'); });
         }
         function editCustomRanking(id) {
-            const item = state.customRankings.find(x => x.id === id);
-            if (!item) return;
-            document.getElementById('edit-rank-id').value = id;
-            document.getElementById('adm-rank-mode').value = item.mode || 'Tournament';
-            document.getElementById('adm-rank-ign').value = item.ign || '';
-            document.getElementById('adm-rank-team').value = item.team || '';
-            document.getElementById('adm-rank-kda-ratio').value = item.avgKda || '';
-            document.getElementById('adm-rank-k').value = item.k ?? '';
-            document.getElementById('adm-rank-d').value = item.d ?? '';
-            document.getElementById('adm-rank-a').value = item.a ?? '';
-            document.getElementById('adm-rank-gold').value = item.gold || '';
-            document.getElementById('adm-rank-gp').value = item.gp ?? '';
+            const r = state.customRankings.find(x => x.id === id);
+            if (!r) return;
+            document.getElementById('edit-rank-id').value = r.id;
+            document.getElementById('adm-rank-mode').value = r.mode || 'Tournament';
+            document.getElementById('adm-rank-ign').value = r.ign || '';
+            document.getElementById('adm-rank-team').value = r.team || '';
+            document.getElementById('adm-rank-kda-ratio').value = r.avgKda || '';
+            document.getElementById('adm-rank-k').value = r.k ?? '';
+            document.getElementById('adm-rank-d').value = r.d ?? '';
+            document.getElementById('adm-rank-a').value = r.a ?? '';
+            document.getElementById('adm-rank-gold').value = r.gold || '';
+            document.getElementById('adm-rank-gp').value = r.gp ?? 1;
             document.getElementById('save-rank-btn').textContent = 'Update Player Ranking';
             document.getElementById('cancel-rank-btn').classList.remove('hidden');
+        }
+        function deleteCustomRanking(id) {
+            if (!confirm('Delete this ranking entry?')) return;
+            db.ref(`guiangHub/customRankings/${id}`).remove().then(() => {
+                if (document.getElementById('edit-rank-id').value === id) resetForm('ranking');
+                setAdminStatus('Player ranking entry deleted.');
+            });
         }
 
         function saveWrTrackRanking() {
@@ -4242,50 +4341,50 @@
             const gold = document.getElementById('adm-wrrank-gold').value.trim();
             const gp = parseInt(document.getElementById('adm-wrrank-gp').value, 10) || 1;
             if (!ign) return alert('Enter Player / Creator IGN.');
-
-            const targetPath = track === 'Creator' ? 'wrCreatorRankings' : 'wrCommunityRankings';
+            const payload = { track, ign, team, avgKda, k, d, a, gold, gp };
+            const dbPath = track === 'Creator' ? 'wrCreatorRankings' : 'wrCommunityRankings';
             const otherPath = track === 'Creator' ? 'wrCommunityRankings' : 'wrCreatorRankings';
-            const wasInOther = id && state[otherPath].some(x => x.id === id);
 
-            const payload = {
-                track, ign, team, avgKda, k, d, a, gold, gp,
-                createdAt: id ? ((state[targetPath].find(x => x.id === id) || state[otherPath].find(x => x.id === id))?.createdAt || Date.now()) : Date.now()
-            };
-
-            const writePromise = (id && !wasInOther)
-                ? db.ref(`guiangHub/${targetPath}/${id}`).set(payload)
-                : (wasInOther
-                    ? db.ref(`guiangHub/${otherPath}/${id}`).remove().then(() => db.ref(`guiangHub/${targetPath}/${id}`).set(payload))
-                    : db.ref(`guiangHub/${targetPath}`).push().set(payload));
-
-            writePromise.then(() => {
-                resetForm('wrRanking');
-                setAdminStatus(`Wildrounds ${track} leaderboard stat saved.`);
-            });
+            let req;
+            if (id) {
+                const existedInOther = state[otherPath].some(x => x.id === id);
+                if (existedInOther) {
+                    req = db.ref(`guiangHub/${otherPath}/${id}`).remove().then(() => db.ref(`guiangHub/${dbPath}/${id}`).set(payload));
+                } else {
+                    req = db.ref(`guiangHub/${dbPath}/${id}`).update(payload);
+                }
+            } else {
+                req = db.ref(`guiangHub/${dbPath}`).push({ ...payload, createdAt: Date.now() });
+            }
+            req.then(() => { resetForm('wrRanking'); setAdminStatus('Wildrounds leaderboard entry saved.'); });
         }
-        function editWrTrackRanking(id, track) {
-            const list = track === 'Creator' ? state.wrCreatorRankings : state.wrCommunityRankings;
-            const item = list.find(x => x.id === id);
-            if (!item) return;
-            document.getElementById('edit-wrrank-id').value = id;
-            document.getElementById('adm-wrrank-track').value = track;
-            document.getElementById('adm-wrrank-ign').value = item.ign || '';
-            document.getElementById('adm-wrrank-team').value = item.team || '';
-            document.getElementById('adm-wrrank-kda-ratio').value = item.avgKda || '';
-            document.getElementById('adm-wrrank-k').value = item.k ?? '';
-            document.getElementById('adm-wrrank-d').value = item.d ?? '';
-            document.getElementById('adm-wrrank-a').value = item.a ?? '';
-            document.getElementById('adm-wrrank-gold').value = item.gold || '';
-            document.getElementById('adm-wrrank-gp').value = item.gp ?? '';
+        function editWrTrackRanking(id, trackHint = '') {
+            const r = state.wrCommunityRankings.find(x => x.id === id) || state.wrCreatorRankings.find(x => x.id === id);
+            if (!r) return;
+            document.getElementById('edit-wrrank-id').value = r.id;
+            document.getElementById('adm-wrrank-track').value = r.track || trackHint || 'Community';
+            document.getElementById('adm-wrrank-ign').value = r.ign || '';
+            document.getElementById('adm-wrrank-team').value = r.team || '';
+            document.getElementById('adm-wrrank-kda-ratio').value = r.avgKda || '';
+            document.getElementById('adm-wrrank-k').value = r.k ?? '';
+            document.getElementById('adm-wrrank-d').value = r.d ?? '';
+            document.getElementById('adm-wrrank-a').value = r.a ?? '';
+            document.getElementById('adm-wrrank-gold').value = r.gold || '';
+            document.getElementById('adm-wrrank-gp').value = r.gp ?? 1;
             document.getElementById('save-wrrank-btn').textContent = 'Update Wildrounds Track Stat';
             document.getElementById('cancel-wrrank-btn').classList.remove('hidden');
         }
-
-        function deleteItem(path, id) {
-            if (!confirm('Delete this item?')) return;
-            db.ref(`guiangHub/${path}/${id}`).remove()
-                .then(() => setAdminStatus('Item deleted.'))
-                .catch(err => setAdminStatus('Delete failed: ' + err.message, true));
+        function deleteWrTrackRanking(id) {
+            if (!confirm('Delete this Wildrounds leaderboard entry?')) return;
+            const inComm = state.wrCommunityRankings.some(x => x.id === id);
+            const inCreat = state.wrCreatorRankings.some(x => x.id === id);
+            const tasks = [];
+            if (inComm) tasks.push(db.ref(`guiangHub/wrCommunityRankings/${id}`).remove());
+            if (inCreat) tasks.push(db.ref(`guiangHub/wrCreatorRankings/${id}`).remove());
+            Promise.all(tasks).then(() => {
+                if (document.getElementById('edit-wrrank-id').value === id) resetForm('wrRanking');
+                setAdminStatus('Wildrounds leaderboard entry deleted.');
+            });
         }
 
         function renderAdminSelects() {
@@ -4296,111 +4395,84 @@
                 : `<option value="">No group yet</option>`;
             if (prevGrp && state.groups.some(g => g.id === prevGrp)) grpSel.value = prevGrp;
 
-            const tmSel = document.getElementById('adm-player-team');
-            const prevTm = tmSel.value;
-            tmSel.innerHTML = state.teams.length
-                ? state.teams.map(t => `<option value="${t.id}">${t.name} (${t.game || 'Esports'})</option>`).join('')
+            const teamSel = document.getElementById('adm-player-team');
+            const prevTeam = teamSel.value;
+            teamSel.innerHTML = state.teams.length
+                ? state.teams.map(t => {
+                    const g = state.groups.find(x => x.id === t.groupId);
+                    return `<option value="${t.id}">${t.name} ${g ? `(${g.name})` : ''}</option>`;
+                }).join('')
                 : `<option value="">No team yet</option>`;
-            if (prevTm && state.teams.some(t => t.id === prevTm)) tmSel.value = prevTm;
+            if (prevTeam && state.teams.some(t => t.id === prevTeam)) teamSel.value = prevTeam;
 
-            const wrSel = document.getElementById('adm-wr-player-team');
-            if (wrSel) {
-                const prevWr = wrSel.value;
-                wrSel.innerHTML = state.wildroundsTeams.length
-                    ? state.wildroundsTeams.map(w => `<option value="${w.id}">${w.name} (${w.track || 'Wildrounds'})</option>`).join('')
+            const wrTeamSel = document.getElementById('adm-wr-player-team');
+            if (wrTeamSel) {
+                const prevWrTeam = wrTeamSel.value;
+                wrTeamSel.innerHTML = state.wildroundsTeams.length
+                    ? state.wildroundsTeams.map(w => `<option value="${w.id}">${w.name} (${(w.track || '').toLowerCase().includes('community') ? 'Community' : 'Creator'})</option>`).join('')
                     : `<option value="">No Wildrounds team yet</option>`;
-                if (prevWr && state.wildroundsTeams.some(w => w.id === prevWr)) wrSel.value = prevWr;
+                if (prevWrTeam && state.wildroundsTeams.some(w => w.id === prevWrTeam)) wrTeamSel.value = prevWrTeam;
             }
         }
 
-        function adminRow(label, onEdit, onDel) {
-            return `
-                <div class="flex items-center justify-between bg-[#090a0f] border border-white/10 px-2.5 py-1.5 rounded text-xs">
-                    <span class="truncate text-slate-200 pr-2">${label}</span>
-                    <div class="flex items-center space-x-2 shrink-0">
-                        <button type="button" onclick="${onEdit}" class="text-blue-400 hover:text-blue-300 font-bold text-[11px]">Edit</button>
-                        <button type="button" onclick="${onDel}" class="text-red-400 hover:text-red-300 font-bold text-[11px]">Del</button>
-                    </div>
-                </div>
-            `;
+        function adminRow(label, editFn, delFn) {
+            return `<div class="flex items-center justify-between gap-2 bg-[#090a0f] px-2.5 py-1.5 rounded border border-white/10 text-[11px]"><span class="truncate text-slate-200">${label}</span><div class="flex items-center gap-2 shrink-0"><button type="button" onclick="${editFn}" class="text-amber-400 hover:text-amber-300 font-bold">Edit</button><button type="button" onclick="${delFn}" class="text-red-400 hover:text-red-300 font-bold">Del</button></div></div>`;
         }
 
         function renderAdminSubTeamList() {
-            const groupId = document.getElementById('adm-subteam-group').value;
-            const filtered = groupId ? state.teams.filter(t => t.groupId === groupId) : state.teams;
-            document.getElementById('adm-subteam-list').innerHTML = filtered.map(t =>
-                adminRow(`${t.name} (${t.game || ''})`, `editSubTeam('${t.id}')`, `deleteItem('teams','${t.id}')`)
-            ).join('');
+            const selectedGrpId = document.getElementById('adm-subteam-group')?.value;
+            const list = selectedGrpId ? state.teams.filter(t => t.groupId === selectedGrpId) : state.teams;
+            document.getElementById('adm-subteam-list').innerHTML = list.map(t => adminRow(`${t.name} (${t.game || ''})`, `editSubTeam('${t.id}')`, `deleteSubTeam('${t.id}')`)).join('');
         }
 
         function renderAdminPlayerList() {
-            const teamId = document.getElementById('adm-player-team').value;
+            const selectedTeamId = document.getElementById('adm-player-team')?.value;
             const regularPlayers = state.players.filter(p => !p.isWildrounds);
-            const filtered = teamId ? regularPlayers.filter(p => p.teamId === teamId) : regularPlayers;
-            document.getElementById('adm-player-list').innerHTML = filtered.map(p =>
-                adminRow(`${p.ign} [${p.role}] (${p.region || 'PH'})`, `editPlayer('${p.id}')`, `deleteItem('players','${p.id}')`)
-            ).join('');
+            const list = selectedTeamId ? regularPlayers.filter(p => p.teamId === selectedTeamId) : regularPlayers;
+            document.getElementById('adm-player-list').innerHTML = sortPlayersByRole(list).map(p => adminRow(`${p.ign} [${p.role}] (${p.region || 'PH'})`, `editPlayer('${p.id}')`, `deletePlayer('${p.id}')`)).join('');
         }
 
         function renderAdminWrPlayerList() {
-            const box = document.getElementById('adm-wr-player-list');
-            if (!box) return;
-            const wrTeamId = document.getElementById('adm-wr-player-team')?.value || '';
-            const wrPlayers = state.players.filter(p => p.isWildrounds);
-            const filtered = wrTeamId ? wrPlayers.filter(p => p.wrTeamId === wrTeamId) : wrPlayers;
-            box.innerHTML = filtered.map(p =>
-                adminRow(`${p.ign} [${p.role}] (${p.wrTeamName || 'WR'})`, `editWrPlayer('${p.id}')`, `deleteItem('players','${p.id}')`)
-            ).join('');
+            const el = document.getElementById('adm-wr-player-list');
+            if (!el) return;
+            const selectedWrId = document.getElementById('adm-wr-player-team')?.value;
+            const wrItem = state.wildroundsTeams.find(w => w.id === selectedWrId);
+            const list = wrItem ? state.players.filter(p => isPlayerInWildroundsTeam(p, wrItem)) : state.players.filter(p => p.isWildrounds);
+            el.innerHTML = sortPlayersByRole(list).map(p => adminRow(`${p.ign} [${p.role}] • ${p.wrTeamName || wrItem?.name || 'WR'}`, `editWrPlayer('${p.id}')`, `deleteWrPlayer('${p.id}')`)).join('');
         }
 
         function renderAdminLists() {
-            document.getElementById('adm-news-list').innerHTML = state.news.map(n => adminRow(n.title, `editNews('${n.id}')`, `deleteItem('news','${n.id}')`)).join('');
-            document.getElementById('adm-ach-list').innerHTML = state.achievements.map(a => adminRow(a.title, `editAchievement('${a.id}')`, `deleteItem('achievements','${a.id}')`)).join('');
-            document.getElementById('adm-vid-list').innerHTML = state.videos.map(v => adminRow(v.title, `editVideo('${v.id}')`, `deleteItem('videos','${v.id}')`)).join('');
+            document.getElementById('adm-news-list').innerHTML = state.news.map(n => adminRow(n.title, `editNews('${n.id}')`, `deleteNews('${n.id}')`)).join('');
+            document.getElementById('adm-ach-list').innerHTML = state.achievements.map(a => adminRow(a.title, `editAchievement('${a.id}')`, `deleteAchievement('${a.id}')`)).join('');
+            document.getElementById('adm-vid-list').innerHTML = state.videos.map(v => adminRow(v.title, `editVideo('${v.id}')`, `deleteVideo('${v.id}')`)).join('');
             document.getElementById('adm-scrim-list').innerHTML = state.scrims.map(s => {
                 const info = parseScrimTeamsFallback(s);
-                const phase = getScrimPhase(s);
-                const scoreTxt = phase === 'FINISHED' ? ` [${info.scoreA ?? 0}-${info.scoreB ?? 0}]` : '';
-                return adminRow(`${s.time} — ${info.teamA} vs ${info.teamB}${scoreTxt} (${phase})`, `editScrim('${s.id}')`, `deleteItem('scrims','${s.id}')`);
+                const label = `${s.time || ''} — ${info.teamA} vs ${info.teamB} [${s.status === 'FINISHED' ? `${info.scoreA ?? 0}-${info.scoreB ?? 0}` : (s.status || 'INCOMING')}]`;
+                return adminRow(label, `editScrim('${s.id}')`, `deleteScrim('${s.id}')`);
             }).join('');
-            document.getElementById('adm-group-list').innerHTML = state.groups.map(g => adminRow(g.name, `editTeamGroup('${g.id}')`, `deleteItem('groups','${g.id}')`)).join('');
+            document.getElementById('adm-group-list').innerHTML = state.groups.map(g => adminRow(g.name, `editTeamGroup('${g.id}')`, `deleteTeamGroup('${g.id}')`)).join('');
             renderAdminSubTeamList();
             renderAdminPlayerList();
+            document.getElementById('adm-match-list').innerHTML = Object.entries(state.matches)
+                .filter(([, val]) => val && typeof val === 'object')
+                .map(([id, m]) => adminRow(`${m.team} vs ${m.opponent} (${m.result || ''})`, `editMatch('${id}')`, `deleteMatch('${id}')`)).join('');
+            document.getElementById('adm-part-list').innerHTML = state.partners.map(p => adminRow(p.name, `editPartner('${p.id}')`, `deletePartner('${p.id}')`)).join('');
+            const wrListEl = document.getElementById('adm-wr-list');
+            if (wrListEl) {
+                wrListEl.innerHTML = state.wildroundsTeams.map(w => adminRow(`${w.name} [${(w.track || '').toLowerCase().includes('community') ? 'Community' : 'Creator'}]`, `editWildroundsTeam('${w.id}')`, `deleteWildroundsTeam('${w.id}')`)).join('');
+            }
             renderAdminWrPlayerList();
-
-            const mEntries = Object.entries(state.matches).filter(([, m]) => m && typeof m === 'object' && m.result);
-            document.getElementById('adm-match-list').innerHTML = mEntries.map(([id, m]) =>
-                adminRow(`${m.team} vs ${m.opponent} (${m.result}${m.wrTrack ? ' • WR ' + m.wrTrack : ''})`, `editMatch('${id}')`, `deleteItem('matches','${id}')`)
-            ).join('');
-
-            document.getElementById('adm-part-list').innerHTML = state.partners.map(pt =>
-                adminRow(pt.name, `editPartner('${pt.id}')`, `deleteItem('partners','${pt.id}')`)
-            ).join('');
-
-            const wrList = document.getElementById('adm-wr-list');
-            if (wrList) {
-                wrList.innerHTML = state.wildroundsTeams.map(w =>
-                    adminRow(`${w.name} [${w.track || 'Wildrounds'}]`, `editWildroundsTeam('${w.id}')`, `deleteItem('wildroundsTeams','${w.id}')`)
-                ).join('');
+            const rankListEl = document.getElementById('adm-rank-list');
+            if (rankListEl) {
+                rankListEl.innerHTML = state.customRankings.map(r => adminRow(`${r.ign} (${r.team || '-'}) [${r.mode || 'Tournament'}] — ${r.avgKda || '0.00'} KDA`, `editCustomRanking('${r.id}')`, `deleteCustomRanking('${r.id}')`)).join('');
             }
-
-            const rankList = document.getElementById('adm-rank-list');
-            if (rankList) {
-                rankList.innerHTML = state.customRankings.map(r =>
-                    adminRow(`${r.ign} (${r.team || '-'}) [${r.mode}] KDA ${r.avgKda || '-'}`, `editCustomRanking('${r.id}')`, `deleteItem('customRankings','${r.id}')`)
-                ).join('');
-            }
-
-            const wrRankList = document.getElementById('adm-wrrank-list');
-            if (wrRankList) {
+            const wrRankListEl = document.getElementById('adm-wrrank-list');
+            if (wrRankListEl) {
                 const combinedWrRanks = [
-                    ...state.wrCommunityRankings.map(r => ({ ...r, _track: 'Community' })),
-                    ...state.wrCreatorRankings.map(r => ({ ...r, _track: 'Creator' }))
+                    ...state.wrCommunityRankings.map(x => ({ ...x, track: x.track || 'Community' })),
+                    ...state.wrCreatorRankings.map(x => ({ ...x, track: x.track || 'Creator' }))
                 ];
-                const wrRankPath = (tr) => tr === 'Creator' ? 'wrCreatorRankings' : 'wrCommunityRankings';
-                wrRankList.innerHTML = combinedWrRanks.map(r =>
-                    adminRow(`${r.ign} (${r.team || '-'}) [WR ${r._track}] KDA ${r.avgKda || '-'}`, `editWrTrackRanking('${r.id}','${r._track}')`, `deleteItem('${wrRankPath(r._track)}','${r.id}')`)
-                ).join('');
+                wrRankListEl.innerHTML = combinedWrRanks.map(r => adminRow(`${r.ign} (${r.team || '-'}) [${r.track}] — ${r.avgKda || '0.00'} KDA`, `editWrTrackRanking('${r.id}', '${r.track}')`, `deleteWrTrackRanking('${r.id}')`)).join('');
             }
         }
     </script>
