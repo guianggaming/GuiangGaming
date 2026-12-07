@@ -1,1 +1,18 @@
 
+{
+  "name": "guiang-gaming-official-app",
+  "version": "1.0.0",
+  "description": "Guiang Gaming Official App - Real-Time Website and Mobile App",
+  "main": "www/index.html",
+  "scripts": {
+    "build": "echo 'Static web ready'"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5"
+  }
+}
